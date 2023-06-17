@@ -4,7 +4,7 @@
 <script setup lang="ts">
 
 import { computed } from 'vue'
-import type { IIconModel } from '@/model/icon/IIconModel'
+import type { IIconModel } from '@/model/IIconModel'
 
 export interface IIconSpinner extends IIconModel {
     borderSize?: number

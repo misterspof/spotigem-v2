@@ -13,7 +13,7 @@ import { ref } from 'vue'
 import { computed } from 'vue'
 import { mdiPlaylistMusic } from '@mdi/js'
 import SvgIcon from '@jamescoyle/vue-icon'
-import type { IIconModel } from '@/model/icon/IIconModel'
+import type { IIconModel } from '@/model/IIconModel'
 
 const props = withDefaults(defineProps<IIconModel>(),{
     size: 24,
