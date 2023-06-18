@@ -1,0 +1,31 @@
+export const BackgroundRepeat = {
+    REPEAT: 'repeat',
+    REPEAT_X: 'repeat-x',
+    REPEAT_Y: 'repeat-y',
+    NO_REPEAT: 'no-repeat',
+} as const
+
+export type BackgroundRepeat = typeof BackgroundRepeat[keyof typeof BackgroundRepeat]
+
+export const BackgroundAttachment = {
+    SCROLL: 'scroll',
+    FIXED: 'fixed',
+} as const
+
+export type BackgroundAttachment = typeof BackgroundAttachment[keyof typeof BackgroundAttachment]
+
+export const BackgroundClip = {
+    BORDER_BOX: 'border-box',
+    PADDING_BOX: 'padding-box',
+    CONTENT_BOX: 'content-box',
+} as const
+
+export type BackgroundClip = typeof BackgroundClip[keyof typeof BackgroundClip]
+
+export const BackgroundOrigin = {
+    BORDER_BOX: 'border-box',
+    PADDING_BOX: 'padding-box',
+    CONTENT_BOX: 'content-box',
+} as const
+
+export type BackgroundOrigin = typeof BackgroundOrigin[keyof typeof BackgroundOrigin]

@@ -1,4 +1,4 @@
-import { Display } from "./Layout";
+import { Display } from "./LayoutModel";
 
 export const FlexDisplay = {
     FLEX: Display.FLEX
