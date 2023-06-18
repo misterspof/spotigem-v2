@@ -7,35 +7,41 @@
 <script setup lang="ts">
 
 import { computed } from 'vue'
-import { Direction } from '@/model/enum';
+import { Direction, Color } from '@/models/Enum';
 import Item from '@/components/common/menu/Item.vue';
 import type { IItem } from '@/components/common/menu/Item.vue';
-
-
+import type { IFlexLayout } from '@/model/IFlexLayout';
+@/enums/style/Border
 export interface IMenu {
     itemList: Array<IItem>,
-    gap: string,
-    direction?: Direction,
-    justify?: string,
-    align?: string,
-    padding?: string
+    layout?: IFlexLayout
 }
 
-const props = withDefaults(defineProps<IMenu>(), {
-    gap: '10px',
-    direction: Direction.HORIZONTAL,
-    padding: '10px',
-    justify: 'flex-start',
-    align: 'center'
+const props = withDefaults(defineProps<IMenu>(),{
+    layout: () => {
+        return {
+            display: 'flex',
+            margin: '0px',
+            padding: '10px',
+            direction: Direction.HORIZONTAL,
+            justify: 'flex-start',
+            align: 'center',
+            gap: '20px',
+            wrap: false 
+        }
+    }
 })
 
 const menuStyle = computed(() => {
-    return `display: flex; 
-            flex-direction: ${props.direction === Direction.HORIZONTAL? 'row':'column'};
-            justify-content: ${props.justify};
-            align-items: ${props.align}; 
-            gap: ${props.gap}; 
-            padding: ${props.padding};`
+    return `display: ${props.layout.display};
+            margin: ${props.layout.margin};
+            padding: ${props.layout.padding};
+            flex-direction: ${props.layout.direction === Direction.HORIZONTAL ? 'row' : 'column'};
+            justify-content: ${props.layout.justify};
+            align-items: ${props.layout.align}; 
+            gap: ${props.layout.gap};
+            flex-wrap: ${props.layout?.wrap}
+            `
 })
 
 </script>
