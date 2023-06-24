@@ -6,7 +6,9 @@ import type { TextDecoration } from '@/models/style/TextModel'
 export interface ILinkProperties {
     href: string
     color?: Color
-    textDecoration?: TextDecoration | string
-    cursor?: Cursor | string
-    outline?: Outline | string
+    textDecoration?: TextDecoration
+    cursor?: Cursor
+    outline?: Outline
+
+    printStyle(): string
 }

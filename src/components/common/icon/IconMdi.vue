@@ -13,20 +13,27 @@
 import { ref } from 'vue'
 import { computed } from 'vue'
 import SvgIcon from '@jamescoyle/vue-icon'
-import type { IIconProperty } from '@/interfaces/style/IIconProperty';
-import { Color } from '@/models/style/ColorModel';
-import { Flip, Rotate, Size } from '@/models/style/IconModel';
 
-const props = withDefaults(defineProps<IIconProperty>(),{
-    color: Color.BLACK,
-    size: Size.MD,
+import { Color } from '@/models/style/ColorModel';
+import { Flip, IconType, Provider, Rotate, IconSize } from '@/models/style/IconModel';
+
+export interface IIconMdi {
+    type: IconType,
+    color?: Color
+    size?: IconSize | number
+    rotate?: Rotate | number
+    flip?: Flip
+}
+
+const props = withDefaults(defineProps<IIconMdi>(),{
+    color: Color.BLACK_2,
+    size: IconSize.XXXL,
     rotate: Rotate.NONE,
-    flip: Flip.NONE
 })
 
-const iconStyle = computed(() => `color: ${props.color};`)  
+const iconStyle = computed(() => `color: ${props.color}`)  
 const path = ref(props.type)
-const type = props.provider
+const type = 'mdi'
 
 </script>
 <style scoped></style>

@@ -1,6 +1,13 @@
 <template>
-    <h1> Test Menu </h1>
-    <div style="margin-top: 20px; display: flex; flex-direction: row; align-items: center; gap: 20px">
+    <h1> Test Compoent page </h1>
+    <div style="margin: 20px; justify-content: flex-start; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+        
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+            <h2>Icons</h2>
+            <IconMdi :type="icon" :color="Color.BLACK" v-for="icon in IconType" :key="icon"></IconMdi>
+            <IconCircleSpinner></IconCircleSpinner>
+        </div>
+        
         <!--<Menu :itemList="itemList"></Menu>-->
         <!--<IconHome></IconHome>
         <IconSpinner></IconSpinner>
@@ -15,9 +22,21 @@
 
 <script setup lang="ts">
 
+import IconCircleSpinner from '@/components/common/icon/IconCircleSpinner.vue';
+import type { IIconMdi } from '@/components/common/icon/IconMdi.vue';
+import IconMdi from '@/components/common/icon/IconMdi.vue'
+import { BorderWidth } from '@/models/style/BorderModel';
+import { Color } from '@/models/style/ColorModel';
+import { IconSize } from '@/models/style/IconModel';
+import { IconType } from '@/models/style/IconModel';
+import { type } from 'os';
+
+const iconHome: IIconMdi = {
+    type: IconType.HOME,
+    size: IconSize.XXXXL
+}
+
 //import Menu from '@/components/common/menu/Menu.vue'
-import type { IItem } from '@/components/common/menu/Item.vue'
-import { IconMDI } from '@/'
 
 // const itemList = ref<Array<IItem>>([
 //     { name: 'Home', icon: {component: markRaw(IconHome), props: {color: Color.BLACK, size: 22}}, size: '18px', link: '/home', color: Color.BLACK},

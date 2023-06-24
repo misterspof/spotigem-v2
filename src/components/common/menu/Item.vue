@@ -1,44 +1,21 @@
 <template>
-    <!--<div v-if="icon && order === Order.ICON_FIRST" class="item item--selected" :style="itemStyle" @click="$router.push(link)">
-        <component v-if="!isIconHide" @click="$router.push(link)" :style="iconStyle" :is="icon.component" v-bind="icon.props"></component>
-        <div v-if="!isNameHide" @click="$router.push(link)" :style="nameStyle"> {{ name }} </div>
-    </div>
-    <div v-if="icon && order === Order.NAME_FIRST" class="item item--selected" @click="$router.push(link)">
-        <div v-if="!isNameHide" @click="$router.push(link)" :style="nameStyle"> {{ name }} </div>
-        <component v-if="!isIconHide" @click="$router.push(link)" :style="iconStyle" :is="icon.component" v-bind="icon.props"></component>
-    </div>
-    <div v-if="!icon" class="item item--selected">
-        <div v-if="!isNameHide" @click="$router.push(link)" :style="nameStyle"> {{ name }} </div>
-    </div>-->
+    <div></div>
 </template>
 
 <script setup lang="ts">
 
 import {computed, type Component, toDisplayString} from 'vue'
-// import {Order, Color, Justify, Direction, Display} from '@/models/Enum'
-//import { type IIconModel } from '@/models/IIconModel'
-// import type { IFlexLayout } from '@/model/IFlexLayout'
-// import type { ILayout } from '@/model/ILayout'
-// import type { IFlexProperties } from '@/interfaces/style/IFlexProperties'
-//import type { IFlexLayout } from '@/models/layout/IFlexLayout'
-
-export interface IIconItem {
-    component: Object,
-//    props: IIconModel
-}
+import type { IIconMdi } from '../icon/IconMdi.vue';
+import { Order } from '@/models/style/ItemModel';
+import type { IComponentProperty } from '@/interfaces/style/IComponentProperty';
 
 export interface IItem {
-    name: string,
-//    order?: Order,
-    icon?: IIconItem | undefined
+    value: string,
+    icon?: IIconMdi
+    order?: Order,
     isNameHide?: boolean,
     isIconHide?: boolean,
-    link?: string,
-    //layout?: ILayout
-    // gap?:string,
-    // padding?: string, 
-    // size?: string,
-    // color?: Color
+    style?: IComponentProperty
 }
 
 // const testDefaultFlex: IFlexProperties = {
@@ -59,18 +36,9 @@ export interface IItem {
 // 
 // }
 
-// const props = withDefaults(defineProps<IItem>(),{
-//     order: Order.ICON_FIRST, 
-//     icon: undefined,
-//     isNameHide: false,
-//     isIconHide: false,
-//     link: '',
-//     layout: () => deafaultLayout
-//     // gap: '10px',
-//     // padding: '10px',
-//     // size: '18px',
-//     // color: Color.BLACK
-// })
+const props = withDefaults(defineProps<IItem>(),{
+     order: Order.ICON_FIRST, 
+ })
 
 // const itemStyle = computed(() => {return `gap: ${props.gap}; padding: ${props.padding}; ${props.link? 'cursor: pointer;': ''}`})
 // const nameStyle = computed(() => {return `font-size: ${props.size}; color: white; ${props.link? 'cursor: pointer;': ''}`})
@@ -80,7 +48,7 @@ export interface IItem {
 
 <style scoped>
 
-.item{
+/*.item{
     width: 100%;
     display: flex;
     flex-wrap: nowrap;
@@ -92,8 +60,8 @@ export interface IItem {
 }
 
 .item--selected:hover {
-/*    background-color: v-bind('color');
-    border-radius: 10px;*/
-}
+    background-color: v-bind('color');
+    border-radius: 10px;
+}*/
 
 </style>

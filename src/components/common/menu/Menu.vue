@@ -7,11 +7,8 @@
 <script setup lang="ts">
 
 import { computed } from 'vue'
-import { Direction, Color } from '@/models/Enum';
 import Item from '@/components/common/menu/Item.vue';
 import type { IItem } from '@/components/common/menu/Item.vue';
-import type { IFlexLayout } from '@/model/IFlexLayout';
-@/enums/style/Border
 export interface IMenu {
     itemList: Array<IItem>,
     layout?: IFlexLayout

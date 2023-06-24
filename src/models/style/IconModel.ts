@@ -41,7 +41,6 @@ export const IconType = {
 export type IconType = typeof IconType[keyof typeof IconType]
 
 export const Flip = {
-    NONE: '',
     HORIZONTAL: 'horizontal',
     VERTICAL: 'vertical',
     BOTH: 'both',
@@ -49,15 +48,18 @@ export const Flip = {
 
 export type Flip = typeof Flip[keyof typeof Flip];
 
-export const Size = {
+export const IconSize = {
     XS: 12,
     SM: 16,
     MD: 18,
     LG: 22,
-    XL: 24
+    XL: 24,
+    XXL: 26,
+    XXXL: 28,
+    XXXXL: 32
 } as const;
 
-export type Size = typeof Size[keyof typeof Size];
+export type IconSize = typeof IconSize[keyof typeof IconSize];
 
 export const Rotate = {
     NONE: 0,

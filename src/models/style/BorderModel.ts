@@ -16,6 +16,8 @@ export const BorderWidth = {
     THIN : '1px',
     MEDIUM : '2px',
     THICK : '3px',
+    BOLD: '5px',
+    HEAVY: '12px'
 } as const;
 
 export type BorderWidth = typeof BorderWidth[keyof typeof BorderWidth] 
