@@ -1,4 +1,5 @@
-import { Display } from "./LayoutModel";
+import { Display } from "@/models/style/LayoutModel";
+import { SizeValue, Unit } from "@/models/style/SizingModel";
 
 export const FlexDisplay = {
     FLEX: Display.FLEX
@@ -45,12 +46,12 @@ export const Wrap = {
 export type Wrap = typeof Wrap[keyof typeof Wrap];
 
 export const Gap = {
-    NONE: '0',
-    XS: '0.25rem',
-    SM: '0.5rem',
-    MD: '1rem',
-    LG: '1.5rem',
-    XL: '2rem',
+    NONE: new SizeValue(0),
+    XS: new SizeValue(0.25, Unit.REM),
+    SM: new SizeValue(0.5, Unit.REM),
+    MD: new SizeValue(1, Unit.REM),
+    LG: new SizeValue(1.5, Unit.REM),
+    XL: new SizeValue(2, Unit.REM),
 } as const;
 
 export type Gap = typeof Gap[keyof typeof Gap];

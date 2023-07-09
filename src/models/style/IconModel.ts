@@ -1,11 +1,11 @@
-import { 
-    mdiAccountMusic, 
-    mdiAlbum, 
-    mdiAlertCircleOutline, 
-    mdiCheckCircleOutline, 
-    mdiClose, 
-    mdiCogOutline, 
-    mdiHome, 
+import {
+    mdiAccountMusic,
+    mdiAlbum,
+    mdiAlertCircleOutline,
+    mdiCheckCircleOutline,
+    mdiClose,
+    mdiCogOutline,
+    mdiHome,
     mdiInformationOutline,
     mdiLoginVariant,
     mdiLogoutVariant,
@@ -14,15 +14,16 @@ import {
     mdiPlaylistMusic,
     mdiSpotify
 } from "@mdi/js";
+import { SizeValue } from "@/models/style/SizingModel";
 
 export const Provider = {
-    MDI : 'mdi'
-}as const
+    MDI: 'mdi'
+} as const
 
 export type Provider = typeof Provider[keyof typeof Provider]
 
 export const IconType = {
-    ALBUM : mdiAlbum,
+    ALBUM: mdiAlbum,
     ALERT: mdiAlertCircleOutline,
     ARTIST: mdiAccountMusic,
     CHECK: mdiCheckCircleOutline,
@@ -35,8 +36,9 @@ export const IconType = {
     PLAYLIST: mdiPlaylistMusic,
     SETTINGS: mdiCogOutline,
     SONT: mdiMusic,
-    SPOTIFY: mdiSpotify
-}as const 
+    SPOTIFY: mdiSpotify,
+    SPINNER: 'IconCircleSpinner'
+} as const
 
 export type IconType = typeof IconType[keyof typeof IconType]
 
@@ -48,15 +50,15 @@ export const Flip = {
 
 export type Flip = typeof Flip[keyof typeof Flip];
 
+const BASE_ICON_SIZE = 8
+
 export const IconSize = {
-    XS: 12,
-    SM: 16,
-    MD: 18,
-    LG: 22,
-    XL: 24,
-    XXL: 26,
-    XXXL: 28,
-    XXXXL: 32
+    NONE: new SizeValue(BASE_ICON_SIZE * 0),
+    XS: new SizeValue(BASE_ICON_SIZE * 1),
+    SM: new SizeValue(BASE_ICON_SIZE * 2),
+    MD: new SizeValue(BASE_ICON_SIZE * 3),
+    LG: new SizeValue(BASE_ICON_SIZE * 4),
+    XL: new SizeValue(BASE_ICON_SIZE * 5),
 } as const;
 
 export type IconSize = typeof IconSize[keyof typeof IconSize];
@@ -69,7 +71,8 @@ export const Rotate = {
     DEG_180: 180,
     DEG_225: 225,
     DEG_270: 270,
-    DEG_315: 315
+    DEG_315: 315,
+    DEG_360: 315
 } as const
 
 export type Rotate = typeof Rotate[keyof typeof Rotate];

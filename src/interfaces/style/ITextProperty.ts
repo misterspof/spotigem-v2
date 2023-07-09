@@ -1,5 +1,6 @@
 import type { Color } from '@/models/style/ColorModel'
-import type {FontSize, TextAlign, FontFamily, FontWeight, LineHeight, LetterSpacing, TextDecoration, TextTransform} from '@/models/style/TextModel'
+import { SizeValue } from '@/models/style/SizingModel'
+import type { FontSize, TextAlign, FontFamily, FontWeight, LineHeight, LetterSpacing, TextDecoration, TextTransform } from '@/models/style/TextModel'
 
 export interface ITextProperty {
     color?: Color
@@ -11,6 +12,16 @@ export interface ITextProperty {
     letterSpacing?: LetterSpacing
     textDecoration?: TextDecoration
     textTransform?: TextTransform
-
-    printStyle(): string
 }
+
+export const TextCssMap = {
+    color: 'color',
+    fontSize: 'font-size',
+    textAlign: 'text-align',
+    fontFamily: 'font-family',
+    fontWeight: 'font-weight',
+    lineHeight: 'line-height',
+    letterSpacing: 'letter-spacing',
+    textDecoration: 'text-decoration',
+    textTransform: 'text-transform',
+};

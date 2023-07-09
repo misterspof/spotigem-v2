@@ -16,6 +16,12 @@ const router = createRouter({
       component: () => import('@/views/Login.vue')
     },
     {
+      path: '/login',
+      alias: ['/login/callback'],
+      name: 'LoginCallback',
+      component: () => import('@/views/LoginCallback.vue')
+    },
+    {
       path: '/test',
       alias: ['/test/'],
       name: 'Test',

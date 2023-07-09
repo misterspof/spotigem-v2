@@ -29,3 +29,21 @@ export const BackgroundOrigin = {
 } as const
 
 export type BackgroundOrigin = typeof BackgroundOrigin[keyof typeof BackgroundOrigin]
+
+
+export const BackgroundSize = {
+    AUTO: 'auto',
+    COVER: 'cover',
+    CONTAIN: 'contain',
+} as const;
+
+export type BackgroundSize = typeof BackgroundSize[keyof typeof BackgroundSize]
+
+
+export const BackgroundPosition = {
+    LEFT_TOP: 'left top',
+    CENTER: 'center',
+    RIGHT_BOTTOM: 'right bottom',
+} as const;
+
+export type BackgroundPosition = typeof BackgroundPosition[keyof typeof BackgroundPosition]

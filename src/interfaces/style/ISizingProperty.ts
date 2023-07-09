@@ -1,10 +1,24 @@
-import type { Margin, Padding, Width, Height } from '@/models/style/SizingModel'
+import type { Margin, Padding, Width, Height, Unit, SizeValue } from '@/models/style/SizingModel'
 
 export interface ISizingProperty {
-    margin?: Margin | string
-    padding?: Padding | string
-    width?: Width | string
-    height?: Height | string
+    size?: SizeValue
+    margin?: Margin | SizeValue
+    padding?: Padding | SizeValue
+    paddingTop?: Padding | SizeValue
+    paddingBottom?: Padding | SizeValue
+    paddingLeft?: Padding | SizeValue
+    paddingRight?: Padding | SizeValue
+    width?: Width | SizeValue
+    height?: Height | SizeValue
+}
 
-    printStyle(): string
+export const SizingCssMap = {
+    margin: 'margin',
+    padding: 'padding',
+    paddingTop: 'padding-top',
+    paddingBottom: 'padding-bottom',
+    paddingLeft: 'padding-left',
+    paddingRight: 'padding-right',
+    width: 'width',
+    height: 'height',
 }

@@ -8,15 +8,7 @@
             <IconCircleSpinner></IconCircleSpinner>
         </div>
         
-        <!--<Menu :itemList="itemList"></Menu>-->
-        <!--<IconHome></IconHome>
-        <IconSpinner></IconSpinner>
-        <IconAccount></IconAccount>
-        <IconPlaylist></IconPlaylist>
-        <IconAlbum></IconAlbum>
-        <IconSong></IconSong>
-        <IconArtist></IconArtist>
-        <IconSpotify></IconSpotify>-->
+
     </div>
 </template>
 
@@ -25,11 +17,9 @@
 import IconCircleSpinner from '@/components/common/icon/IconCircleSpinner.vue';
 import type { IIconMdi } from '@/components/common/icon/IconMdi.vue';
 import IconMdi from '@/components/common/icon/IconMdi.vue'
-import { BorderWidth } from '@/models/style/BorderModel';
 import { Color } from '@/models/style/ColorModel';
 import { IconSize } from '@/models/style/IconModel';
 import { IconType } from '@/models/style/IconModel';
-import { type } from 'os';
 
 const iconHome: IIconMdi = {
     type: IconType.HOME,

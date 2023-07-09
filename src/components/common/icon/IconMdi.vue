@@ -2,7 +2,7 @@
     <SvgIcon 
         :type="type" 
         :path="path" 
-        :size="size" 
+        :size="size.value" 
         :flip="flip" 
         :rotate="rotate" 
         :style="iconStyle">
@@ -15,20 +15,20 @@ import { computed } from 'vue'
 import SvgIcon from '@jamescoyle/vue-icon'
 
 import { Color } from '@/models/style/ColorModel';
-import { Flip, IconType, Provider, Rotate, IconSize } from '@/models/style/IconModel';
+import { Flip, IconType, Rotate, IconSize } from '@/models/style/IconModel';
+import type { SizeValue } from '@/models/style/SizingModel';
 
 export interface IIconMdi {
     type: IconType,
-    color?: Color
-    size?: IconSize | number
-    rotate?: Rotate | number
+    color?: Color,
+    size?: IconSize | SizeValue,
+    rotate?: Rotate | number,
     flip?: Flip
 }
 
 const props = withDefaults(defineProps<IIconMdi>(),{
     color: Color.BLACK_2,
-    size: IconSize.XXXL,
-    rotate: Rotate.NONE,
+    rotate: Rotate.NONE
 })
 
 const iconStyle = computed(() => `color: ${props.color}`)  

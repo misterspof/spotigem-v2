@@ -1,15 +1,25 @@
-import type { BackgroundAttachment, BackgroundClip, BackgroundOrigin, BackgroundRepeat } from '@/models/style/BackgroundModel'
+import type { BackgroundAttachment, BackgroundClip, BackgroundOrigin, BackgroundPosition, BackgroundRepeat, BackgroundSize } from '@/models/style/BackgroundModel'
 import type { Color } from '@/models/style/ColorModel'
+import { SizeValue } from '@/models/style/SizingModel'
 
 export interface IBackgroundProperty {
-    color?: Color
+    backgroundColor?: Color
     backgroundImage?: string
     backgroundRepeat?: BackgroundRepeat
-    backgroundPosition?: string
-    backgroundSize?: string
+    backgroundPosition?: BackgroundPosition | SizeValue
+    backgroundSize?: BackgroundSize | SizeValue
     backgroundAttachment?: BackgroundAttachment
     backgroundClip?: BackgroundClip
     backgroundOrigin?: BackgroundOrigin
-
-    printStyle(): string
 }
+
+export const BackgroundCssMap = {
+    backgroundColor: 'background-color',
+    backgroundImage: 'background-image',
+    backgroundRepeat: 'background-repeat',
+    backgroundPosition: 'background-position',
+    backgroundSize: 'background-size',
+    backgroundAttachment: 'background-attachment',
+    backgroundClip: 'background-clip',
+    backgroundOrigin: 'background-origin',
+};
