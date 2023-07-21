@@ -9,6 +9,7 @@ export interface IToken {
 }
 
 export interface ILoginState {
+    appUserProfile: Object | null
     isLoggedIn: boolean,
     token: IToken,
     isLoading: boolean,

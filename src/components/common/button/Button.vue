@@ -4,7 +4,8 @@
         @mouseover="emit('hoverOn')"
         @mouseleave="emit('hoverOff')"
         >
-        <component v-if="icon && icon.iconProps && icon.iconType" :is="icon.iconType" v-bind="icon.iconProps"></component>
+        <!--<component v-if="icon && icon.iconProps && icon.iconType" :is="icon.iconType" v-bind="shallowRef({...icon.iconProps})"></component>-->
+        <IconMdi v-if="iconMdi" v-bind="iconMdi" ></IconMdi>
         <Txt :text="placeholder" :style="{text: style.text}"></Txt>
     </div>
 </template>
@@ -45,7 +46,7 @@ const defaultText = (): ITextProperty => ({
 <script setup lang="ts">
 
 // import vue features
-import { reactive, ref, watch, type DefineComponent } from 'vue'
+import { reactive, ref, watch, type DefineComponent, shallowRef } from 'vue'
 
 // import models
 import { Color } from '@/models/style/ColorModel'
@@ -61,19 +62,15 @@ import type { IFlexProperty } from '@/interfaces/style/IFlexProperty'
 import type { ISizingProperty } from '@/interfaces/style/ISizingProperty'
 import type { ITextProperty } from '@/interfaces/style/ITextProperty'
 
-// import compoent
-// import IconMdi from '@/components/common/icon/IconMdi.vue'
+// import compoents
+import IconMdi from '@/components/common/icon/mdi/IconMdi.vue'
 import Txt from '@/components/common/text/Txt.vue'
-import { LineHeight } from '@/models/style/TextModel'
-import type { IIconMdi } from '../icon/mdi/IconMdi.vue'
-import type { ISpinnerProps } from '../icon/custom/Spinner.vue'
+import type { IconPathMdi } from '@/models/style/IconModel'
+import type { IIconMdi } from '@/components/common/icon/mdi/IconMdi.vue'
 
 export interface IButtonProps {
     placeholder?: string,
-    icon?: {
-        iconType?: Object,
-        iconProps?: IIconMdi | ISpinnerProps,
-    },
+    iconMdi?: IIconMdi,
     style?: {
         flex?: IFlexProperty,
         sizing?: ISizingProperty,
@@ -85,7 +82,6 @@ export interface IButtonProps {
 
 const props = withDefaults(defineProps<IButtonProps>(), {
     placeholder: 'Click Me',
-    icon: Object,
     style: (): Object | IComponentProperty => ({
         flex: defaultFlex(),
         sizing: defaultSizing(),

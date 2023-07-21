@@ -18,6 +18,9 @@ const AUTHORIZATION_URL = `https://accounts.spotify.com/authorize?client_id=${CL
 
 // spotify api 
 const API_URL_FETCH_TOKEN = 'https://accounts.spotify.com/api/token'
+const API_URL_FETCH_USER_PROFILE = 'https://accounts.spotify.com/v1/me'
+
+// http headers
 const API_HEADERS_FETCH_TOKEN = { 'Content-Type': 'application/x-www-form-urlencoded' }
 
 const buildApiUrlSearchParams = (code: string): URLSearchParams => {
@@ -32,6 +35,7 @@ const buildApiUrlSearchParams = (code: string): URLSearchParams => {
 
 export const loginStore = defineStore('loginStore', {
     state: (): ILoginState => ({
+        appUserProfile: null,
         isLoggedIn: false,
         token: {
             accessToken: null,
@@ -73,6 +77,27 @@ export const loginStore = defineStore('loginStore', {
                 this.isLoading = false
             }
         },
+        async fetchUserProfile(): Promise<void> {
+            this.isLoading = true
+            try {
+                console.log('start fetch user profile')
+                const response: AxiosResponse<Object> = await
+                    axios.get('https://api.spotify.com/v1/me', {
+                        headers: {
+                            Authorization: `Bearer ${this.token.accessToken}`,
+                        },
+                    })
+                this.setAppUserProfile(response.data)
+                this.setIsLoggedIn(true)
+                console.log(response.data)
+            } catch (error) {
+                const axiosError = error as AxiosError
+                console.error(axiosError)
+                this.setErrorState('failed to fetch user profile info', ErrorType.ERROR_LOGIN)
+            } finally {
+                this.isLoading = false
+            }
+        },
         setErrorState(errorMsg: string, errorType: ErrorType): void {
             this.error.isError = true
             this.error.errorMsg = errorMsg
@@ -84,6 +109,12 @@ export const loginStore = defineStore('loginStore', {
             this.token.scope = tokenResponse.scope ?? null
             this.token.expiresIn = tokenResponse.expires_in ?? null
             this.token.tokenType = tokenResponse.token_type ?? null
+        },
+        setAppUserProfile(appUserPofile: Object): void {
+            this.appUserProfile = appUserPofile
+        },
+        setIsLoggedIn(isLoggedIn: boolean){
+            this.isLoggedIn = isLoggedIn
         }
     }
 })
