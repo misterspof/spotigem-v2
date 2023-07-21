@@ -2,7 +2,7 @@
     <SvgIcon 
         :type="type" 
         :path="path" 
-        :size="size.value" 
+        :size="size?.value" 
         :flip="flip" 
         :rotate="rotate" 
         :style="iconStyle">

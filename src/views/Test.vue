@@ -5,7 +5,6 @@
         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
             <h2>Icons</h2>
             <IconMdi :type="icon" :color="Color.BLACK" v-for="icon in IconType" :key="icon"></IconMdi>
-            <IconCircleSpinner></IconCircleSpinner>
         </div>
         
 
@@ -23,7 +22,6 @@ import { IconType } from '@/models/style/IconModel';
 
 const iconHome: IIconMdi = {
     type: IconType.HOME,
-    size: IconSize.XXXXL
 }
 
 //import Menu from '@/components/common/menu/Menu.vue'

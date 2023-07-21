@@ -1,5 +1,5 @@
 <template>
-  <LoginMain :page-name="'Login'"></LoginMain>
+  <LoginMain></LoginMain>
 </template>
   
 <script setup lang="ts">

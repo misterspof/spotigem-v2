@@ -1,12 +1,12 @@
 // Generic function to generate CSS styles for a property object
-export const generateCSS = (property: any, cssMapping: Record<string, string>): string => { 
+export const generateCSS = (property: any, cssMapping: Record<string, string>): string => {
     let css = '';
-  
+    const styleProperty = typeof property === 'function'? property() : property 
     // Iterate through the properties of the object
-    for (const key in property) {
-      if (Object.prototype.hasOwnProperty.call(property, key)) {
+    for (const key in styleProperty) {
+      if (Object.prototype.hasOwnProperty.call(styleProperty, key)) {
         // Skip the 'printStyle' method, if it exists
-        if (key === 'printStyle' && typeof property[key] === 'function') {
+        if (key === 'printStyle' && typeof styleProperty[key] === 'function') {
           continue;
         }
   
@@ -15,7 +15,7 @@ export const generateCSS = (property: any, cssMapping: Record<string, string>): 
   
         if (cssProperty) {
           // Generate CSS style
-          css += `${cssProperty}: ${property[key]};`;
+          css += `${cssProperty}: ${styleProperty[key]};`;
         }
       }
     }

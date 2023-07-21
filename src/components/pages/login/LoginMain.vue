@@ -1,70 +1,103 @@
 <template>
-    <div class="login">
-        <div class="login__button login__button--hover" @click="loginWithSpotify" > Login with spotify </div>
-    </div>
+    <MainPageContent :style="mainPageContentProps.style">
+        <Image :src="imageProps.src" :style="imageProps.style"></Image>
+        <Button 
+            :style="loginButtonProps.style" 
+            :placeholder="'Continue With Spotify'" 
+            @click="spotifySSO" 
+            @hoverOn="handleHoverOn" 
+            @hoverOff="handleHoverOff"
+        >
+        </Button>
+    </MainPageContent>
 </template>
 
 <script setup lang="ts">
 
+// import vue variables
+import { reactive, ref } from 'vue'
+import { loginStore } from '@/stores/LoginStore';
+
+// import vue components
+import MainPageContent from '@/components/common/layout/MainPageContent.vue';
+
+// import models
 import { Color } from '@/models/style/ColorModel'
-import { ref } from 'vue'
+import type { IMainContentPageProps } from '@/components/common/layout/MainPageContent.vue';
+import { AlignItems, JustifyContent } from '@/models/style/FlexModel';
+import type { IFlexProperty } from '@/interfaces/style/IFlexProperty';
+import { SizeValue, Unit } from '@/models/style/SizingModel';
 
-export interface Props {
-    pageName: string
+// import compoenent
+import Button, { type IButtonProps } from '@/components/common/button/Button.vue';
+import logoUrl from '@/assets/logo/logo-full.png'
+import Image, { type IImageProps } from '@/components/common/img/Image.vue';
+
+const store = loginStore()
+const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
+const imageProps = reactive<IImageProps>(defaultImageProps())
+const loginButtonProps = reactive<IButtonProps>(defaultLoginButtonProps())
+const hoverOnButtonProps = reactive<IButtonProps>(defaultHoverOnButtonProps())
+
+const spotifySSO = () => {
+    window.location.href = store.getAuthorizationUrl
 }
-
-defineProps<Props>()
-
-const loginButtonColor = ref(Color.GREEN) 
-const loginButtonOnHover = ref(Color.GREEN_1)
-
-const clientId = 'a7576555b915400da90d1d359cc9c2d9'
-const redirectUri = 'http://localhost:8085/login/callback'
-const scopes = 'user-library-read playlist-read-private playlist-modify-public playlist-modify-private'
-const authorizationUrl = `https://accounts.spotify.com/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scopes)}&response_type=code`
-
-const loginWithSpotify = () => {
-    console.log(authorizationUrl)
-    window.location.href = authorizationUrl
+const handleHoverOn = () => {
+    if (loginButtonProps.style) loginButtonProps.style = { ...defaultHoverOnButtonProps().style, ...hoverOnButtonProps.style }
+}
+const handleHoverOff = () => {
+    console.log("triggered handleHover Of") 
+    if (loginButtonProps.style) loginButtonProps.style = { ...defaultLoginButtonProps().style }
 }
 
 </script>
 
-<style scoped>
+<script lang="ts">
 
-.login {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px
-}
+const defaultMaiPageContentProps = (): IMainContentPageProps => ({
+    style: {
+        background: {
+            backgroundColor: Color.WHITE
+        },
+        flex: {
+            justify: JustifyContent.FLEX_START,
+            align: AlignItems.CENTER
+        } as IFlexProperty,
+        sizing: {
+            height: new SizeValue(100, Unit.VH),
+            paddingBottom: new SizeValue(30, Unit.VH)
+        }
+    }
+})
 
-.login__button {
-    width: 300px;
-    height: 50px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: white;
-    background-color: v-bind(loginButtonColor);
-    cursor: pointer;
-}
+const defaultLoginButtonProps = (): IButtonProps => ({
+    style: {
+        background: {
+            backgroundColor: Color.BLACK
+        }
+    }
+})
 
-.login__button--hover:hover {
-    width: 304px;
-    height: 55px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: white;
-    background-color: v-bind(loginButtonOnHover);
-}
+const defaultHoverOnButtonProps = (): IButtonProps => ({
+    style: {
+        background: {
+            backgroundColor: Color.GREEN
+        },
+        text: {
+            color: Color.WHITE
+        }
+    }
+})
 
-</style>
+const defaultImageProps = (): IImageProps => ({
+    src: logoUrl,
+    style: {
+        width: 600,
+        sizing: {
+            paddingRight: new SizeValue(90, Unit.PX)
+        }
+    }
+})
+
+
+</script>

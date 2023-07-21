@@ -50,26 +50,6 @@ const componentProperty: IComponentProperty = {
         borderColor: props.border.borderColor
     }
 }
-//const props = withDefaults(defineProps<IIconCircleSpinner>(),{
-//    size: IconSize.XL,
-//    borderWidth: BorderWidth.THICK,
-//    borderTopColor: Color.BLACK_2,
-//    borderColor: Color.WHITE_3
-//})
-
-//const iconCircleSpinnerStyle = computed(() =>
-//    `
-//        display: ${Display.INLINE_BLOCK};
-//        width: ${props.size}px;
-//        height: ${props.size}px;
-//        border-style: ${BorderStyle.SOLID};
-//        border-radius: ${BorderRadius.CIRCLE};
-//        border-color: ${props.borderColor};
-//        border-width: ${props.borderWidth.toString()};
-//        border-top-color: ${props.borderTopColor};
-//    `
-//)
-
 </script>
 <style scoped>
 .spinner-animation {

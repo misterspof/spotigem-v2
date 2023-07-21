@@ -17,12 +17,19 @@ import {
 import { SizeValue } from "@/models/style/SizingModel";
 
 export const Provider = {
-    MDI: 'mdi'
+    MDI: 'mdi',
+    CUSTOM: 'IconTypeCustom'
 } as const
 
 export type Provider = typeof Provider[keyof typeof Provider]
 
-export const IconType = {
+export const IconTypeCustom = {
+    SPINNER: 'IconCircleSpinner'
+} as const
+
+export type IconTypeCustom = typeof IconTypeCustom[keyof typeof IconTypeCustom]
+
+export const IconTypeMdi = {
     ALBUM: mdiAlbum,
     ALERT: mdiAlertCircleOutline,
     ARTIST: mdiAccountMusic,
@@ -40,7 +47,7 @@ export const IconType = {
     SPINNER: 'IconCircleSpinner'
 } as const
 
-export type IconType = typeof IconType[keyof typeof IconType]
+export type IconTypeMdi = typeof IconTypeMdi[keyof typeof IconTypeMdi]
 
 export const Flip = {
     HORIZONTAL: 'horizontal',
