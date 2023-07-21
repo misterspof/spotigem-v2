@@ -14,6 +14,6 @@ export const BorderCssMap = {
   borderStyle: 'border-style',
   borderWidth: 'border-width',
   borderRadius: 'border-radius',
-  borderColor: 'border-color',
-  borerTopColor: 'border-top-color'
+  borderColor: 'color',
+  borderTopColor: 'border-top-color'
 }

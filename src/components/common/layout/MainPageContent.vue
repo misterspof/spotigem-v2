@@ -72,7 +72,7 @@ const componentProperty = reactive<IComponentProperty>({
 // Reppresent the cssStyle string generate by the print style method
 const cssStyle = ref<string>();
 
-// This watcher watch for style changes 
+// Watcher watch for style changes 
 watch(
   [() => props.style],
   () => {

@@ -1,11 +1,12 @@
 <template>
     <SvgIcon 
-        :type="type" 
-        :path="path" 
+        :type="'mdi'" 
+        :path="iconPath" 
         :size="size?.value" 
         :flip="flip" 
-        :rotate="rotate" 
-        :style="iconStyle">
+        :rotate="rotate"
+        :style="iconStyle"
+        >
     </SvgIcon>
 </template>
 <script setup lang="ts">
@@ -15,25 +16,23 @@ import { computed } from 'vue'
 import SvgIcon from '@jamescoyle/vue-icon'
 
 import { Color } from '@/models/style/ColorModel';
-import { Flip, IconType, Rotate, IconSize } from '@/models/style/IconModel';
-import type { SizeValue } from '@/models/style/SizingModel';
+import { Flip, IconPathMdi, Rotate, IconSize } from '@/models/style/IconModel';
+import type { SizeNoUnit } from '@/models/style/SizingModel';
 
 export interface IIconMdi {
-    type: IconType,
+    iconPath: IconPathMdi,
     color?: Color,
-    size?: IconSize | SizeValue,
+    size?: IconSize | SizeNoUnit,
     rotate?: Rotate | number,
     flip?: Flip
 }
 
 const props = withDefaults(defineProps<IIconMdi>(),{
-    color: Color.BLACK_2,
+    color: Color.WHITE,
     rotate: Rotate.NONE
 })
 
 const iconStyle = computed(() => `color: ${props.color}`)  
-const path = ref(props.type)
-const type = 'mdi'
 
 </script>
 <style scoped></style>

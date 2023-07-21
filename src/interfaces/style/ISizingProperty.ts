@@ -1,7 +1,7 @@
-import type { Margin, Padding, Width, Height, Unit, SizeValue } from '@/models/style/SizingModel'
+import type { Margin, Padding, Width, Height, Unit, SizeValue, SizeNoUnit } from '@/models/style/SizingModel'
 
 export interface ISizingProperty {
-    size?: SizeValue
+    size?: SizeValue | SizeNoUnit
     margin?: Margin | SizeValue
     padding?: Padding | SizeValue
     paddingTop?: Padding | SizeValue

@@ -18,6 +18,18 @@ export class SizeValue {
   }
 }
 
+export class SizeNoUnit {
+  value: number
+
+  constructor(value:number){
+    this.value = value
+  }
+
+  toString() {
+    return `${this.value}`
+  }
+}
+
 export const Unit = {
   PX: 'px',
   EM: 'em',
