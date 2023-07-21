@@ -18,7 +18,7 @@ const AUTHORIZATION_URL = `https://accounts.spotify.com/authorize?client_id=${CL
 
 // spotify api 
 const API_URL_FETCH_TOKEN = 'https://accounts.spotify.com/api/token'
-const API_URL_FETCH_USER_PROFILE = 'https://accounts.spotify.com/v1/me'
+const API_URL_FETCH_USER_PROFILE = 'https://api.spotify.com/v1/me'
 
 // http headers
 const API_HEADERS_FETCH_TOKEN = { 'Content-Type': 'application/x-www-form-urlencoded' }
@@ -53,8 +53,9 @@ export const loginStore = defineStore('loginStore', {
     }),
     getters: ({
         getAuthorizationUrl(): string { return AUTHORIZATION_URL },
-        isError(): boolean { return this.error.isError },
+        isAuthorized(): boolean { return !!this.token.accessToken && !!this.token.expiresIn && this.token.expiresIn > 0},
         isAuthenticated(): boolean { return this.isLoggedIn && !!this.token.accessToken && !!this.token.expiresIn && this.token.expiresIn > 0 },
+        isError(): boolean { return this.error.isError },
     }),
     actions: {
         async fetchTokenByCode(code: string): Promise<void> {
@@ -68,7 +69,6 @@ export const loginStore = defineStore('loginStore', {
                     { headers: API_HEADERS_FETCH_TOKEN }
                 )
                 this.setTokenState(response.data)
-                console.log(response.data)
             } catch (error) {
                 const axiosError = error as AxiosError
                 console.error(axiosError)
@@ -82,18 +82,18 @@ export const loginStore = defineStore('loginStore', {
             try {
                 console.log('start fetch user profile')
                 const response: AxiosResponse<Object> = await
-                    axios.get('https://api.spotify.com/v1/me', {
+                    axios.get(API_URL_FETCH_USER_PROFILE, {
                         headers: {
                             Authorization: `Bearer ${this.token.accessToken}`,
                         },
                     })
                 this.setAppUserProfile(response.data)
                 this.setIsLoggedIn(true)
-                console.log(response.data)
             } catch (error) {
                 const axiosError = error as AxiosError
                 console.error(axiosError)
                 this.setErrorState('failed to fetch user profile info', ErrorType.ERROR_LOGIN)
+                throw new Error(axiosError.message)
             } finally {
                 this.isLoading = false
             }

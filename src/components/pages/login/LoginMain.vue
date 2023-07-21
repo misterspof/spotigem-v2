@@ -95,6 +95,7 @@ import Image, { type IImageProps } from '@/components/common/img/Image.vue';
 import Spinner, { type ISpinnerProps } from '@/components/common/icon/custom/Spinner.vue';
 import { IconPathMdi } from '@/models/style/IconModel';
 import { BorderWidth } from '@/models/style/BorderModel';
+import { useRouter } from 'vue-router';
 
 // props variables
 const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
@@ -106,6 +107,9 @@ const hoverOnButtonProps = reactive<IButtonProps>(defaultHoverOnButtonProps())
 // pinia store
 const store = loginStore()
 
+// vue router 
+const router = useRouter()
+
 // hook methods 
 onMounted(() => {
     spotifyLogin()
@@ -113,10 +117,14 @@ onMounted(() => {
 
 // methods
 const spotifyLogin = async () => {
-    console.log(store.token)
-    if(store.token.accessToken){
-        await store.fetchUserProfile()  
-        console.log(store.appUserProfile)  
+    if(store.isAuthorized && !store.isError){
+        try{
+            console.log('start to fetch user profile info')
+            await store.fetchUserProfile()
+            router.push('/home')
+        }catch(error){
+            console.log(`some error occurred ${store.error.errorMsg}`)
+        }
     }
 }
 
@@ -143,7 +151,7 @@ const handleHoverOff = () => {
 <template>
     <MainPageContent :style="mainPageContentProps.style">
         <Image :src="imageProps.src" :style="imageProps.style"></Image>
-        <Button
+        <Button v-if="!store.isLoading"
             :style="loginButtonProps.style" 
             :placeholder="'Continue With Spotify'"
             :iconMdi="loginButtonProps.iconMdi" 
@@ -152,7 +160,8 @@ const handleHoverOff = () => {
             @hoverOff="handleHoverOff"
         >
         </Button>
-        <Spinner :style="spinnerProps.style"></Spinner>
+        <Spinner v-if="store.isLoading && !store.isError" :style="spinnerProps.style"></Spinner>
+        {{ store.appUserProfile }}
     </MainPageContent>
 </template>
 
