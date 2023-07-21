@@ -1,45 +1,28 @@
-<template>
-    <MainPageContent :style="mainPageContentProps.style">
-        <Image :src="imageProps.src" :style="imageProps.style"></Image>
-        <Button
-            :style="loginButtonProps.style" 
-            :placeholder="'Continue With Spotify'"
-            :icon="loginButtonProps.icon" 
-            @click="spotifySSO" 
-            @hoverOn="handleHoverOn" 
-            @hoverOff="handleHoverOff"
-        >
-        </Button>
-    </MainPageContent>
-</template>
-
 <script setup lang="ts">
 
 // import vue variables
-import { reactive, ref } from 'vue'
+import { reactive } from 'vue'
 import { loginStore } from '@/stores/LoginStore';
-
-// import vue components
 import MainPageContent from '@/components/common/layout/MainPageContent.vue';
-
-// import models
 import { Color } from '@/models/style/ColorModel'
 import type { IMainContentPageProps } from '@/components/common/layout/MainPageContent.vue';
 import { AlignItems, JustifyContent } from '@/models/style/FlexModel';
 import type { IFlexProperty } from '@/interfaces/style/IFlexProperty';
 import { SizeNoUnit, SizeValue, Unit } from '@/models/style/SizingModel';
-
-// import compoenent
 import Button, { type IButtonProps } from '@/components/common/button/Button.vue';
 import logoUrl from '@/assets/logo/logo-full.png'
 import Image, { type IImageProps } from '@/components/common/img/Image.vue';
-import Spinner from '@/components/common/icon/custom/Spinner.vue';
+import Spinner, { type ISpinnerProps } from '@/components/common/icon/custom/Spinner.vue';
 import IconMdi from '@/components/common/icon/mdi/IconMdi.vue';
 import { IconPathMdi } from '@/models/style/IconModel';
+import { BorderWidth } from '@/models/style/BorderModel';
+
+
 const store = loginStore()
 const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
 const imageProps = reactive<IImageProps>(defaultImageProps())
 const loginButtonProps = reactive<IButtonProps>(defaultLoginButtonProps())
+const spinnerProps = reactive<ISpinnerProps>(defaultSpinnerProps())
 const hoverOnButtonProps = reactive<IButtonProps>(defaultHoverOnButtonProps())
 
 const spotifySSO = () => {
@@ -58,6 +41,17 @@ const handleHoverOff = () => {
 </script>
 
 <script lang="ts">
+
+const defaultSpinnerProps = (): ISpinnerProps => ({
+    style: {
+        border: {
+            borderColor: Color.BLACK,
+            borderTopColor: Color.WHITE,
+            borderWidth: BorderWidth.THICK
+        },
+        sizing: new SizeValue(45, Unit.PX)
+    }
+})
 
 const defaultMaiPageContentProps = (): IMainContentPageProps => ({
     style: {
@@ -132,3 +126,19 @@ const defaultImageProps = (): IImageProps => ({
 
 
 </script>
+<template>
+    <MainPageContent :style="mainPageContentProps.style">
+        <Image :src="imageProps.src" :style="imageProps.style"></Image>
+        <Button
+            :style="loginButtonProps.style" 
+            :placeholder="'Continue With Spotify'"
+            :icon="loginButtonProps.icon" 
+            @click="spotifySSO" 
+            @hoverOn="handleHoverOn" 
+            @hoverOff="handleHoverOff"
+        >
+        </Button>
+        <Spinner :style="spinnerProps.style"></Spinner>
+    </MainPageContent>
+</template>
+

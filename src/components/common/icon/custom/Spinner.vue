@@ -31,20 +31,20 @@ import type { IBorderProperty } from '@/interfaces/style/IBorderProperty'
 
 export interface ISpinnerProps {
     style?: {
-        sizing?: ISizingProperty
+        sizing?: SizeValue
         border?: IBorderProperty
     }
 }
 
 const props = withDefaults(defineProps<ISpinnerProps>(), {
-    style: (): IComponentProperty => ({
-        sizing: defaultSizing(),
+    style: () => ({
+        sizing: new SizeValue(IconSize.MD.value, Unit.PX),
         border: defaultBorder()
     })
 });
 
 const componentProperty = reactive<IComponentProperty>({
-    sizing: props.style.sizing,
+    sizing: {width: props.style.sizing, height: props.style.sizing},
     border: props.style.border
 })
 
@@ -53,7 +53,6 @@ const cssStyle = ref<string>();
 watch(
     [() => props.style],
     () => {
-        componentProperty.sizing = { ...defaultSizing(), ...props.style.sizing }
         componentProperty.border = { ...defaultBorder(), ...props.style.border }
         cssStyle.value = printStyle.call(componentProperty)
     },
