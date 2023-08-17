@@ -1,13 +1,8 @@
 <template>
-    <div class="spinner-animation" :style="cssStyle"></div>
+        <div class="spinner-animation" :style="cssStyle"></div>
 </template>
 
 <script lang="ts">
-
-const defaultSizing = (): ISizingProperty => ({
-    height: new SizeValue(IconSize.MD.value, Unit.PX),
-    width: new SizeValue(IconSize.MD.value, Unit.PX)
-})
 
 const defaultBorder = (): IBorderProperty => ({
     borderWidth: BorderWidth.THICK,
@@ -26,7 +21,6 @@ import { BorderRadius, BorderStyle, BorderWidth } from '@/models/style/BorderMod
 import { IconSize } from '@/models/style/IconModel'
 import { SizeValue, Unit } from '@/models/style/SizingModel'
 import { printStyle, type IComponentProperty } from '@/interfaces/style/IComponentProperty'
-import type { ISizingProperty } from '@/interfaces/style/ISizingProperty'
 import type { IBorderProperty } from '@/interfaces/style/IBorderProperty'
 
 export interface ISpinnerProps {
@@ -62,8 +56,10 @@ watch(
 </script>
 <style scoped>
 .spinner-animation {
-    animation: 1s ease-in-out infinite;
+    animation: spin 1s ease-in-out infinite;
     -webkit-animation: spin 1s ease-in-out infinite;
+    animation-delay: 0.10s; /* Add a delay of 0.5 seconds */
+    -webkit-animation-delay: 0.5s; /* Vendor-prefixed for cross-browser support */
 }
 
 @keyframes spin {

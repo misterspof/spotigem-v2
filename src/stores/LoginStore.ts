@@ -6,12 +6,15 @@ import { defineStore } from 'pinia'
 // import type
 import { ErrorType } from '@/models/error/ErrorModel'
 import type { ILoginState } from '@/interfaces/store/ILoginState'
-import type { ITokenResponse } from '@/dto/response/ITokenResponseDTO'
+import type { ITokenDTO } from '@/dto/response/ITokenDTO'
+import type { IUserProfileDTO } from '@/dto/response/IUserProfileDTO'
+import type { IErrorState } from '@/interfaces/store/IErrorState'
+import type { ILoadingState } from '@/interfaces/store/ILoadingState'
 
 // spotify sso costants
 const CLIENT_ID = 'a7576555b915400da90d1d359cc9c2d9'
 const CLIENT_SECRET = '5c6532bea1a842be91793e2ef344aebb'
-const SCOPES = 'user-library-read playlist-read-private playlist-modify-public playlist-modify-private'
+const SCOPES = 'user-library-read user-read-email user-read-private playlist-read-private playlist-modify-public playlist-modify-private'
 const REDIRECT_URI = 'http://localhost:8085/login/callback'
 const AUTHORIZATION_CODE = 'authorization_code'
 const AUTHORIZATION_URL = `https://accounts.spotify.com/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&scope=${encodeURIComponent(SCOPES)}&response_type=code`
@@ -33,18 +36,14 @@ const buildApiUrlSearchParams = (code: string): URLSearchParams => {
     ])
 }
 
-export const loginStore = defineStore('loginStore', {
-    state: (): ILoginState => ({
-        appUserProfile: null,
+export const useLoginStore = defineStore('useLoginStore', {
+    state: (): ILoginState & IErrorState & ILoadingState => ({
+        userProfile: null,
         isLoggedIn: false,
-        token: {
-            accessToken: null,
-            expiresIn: null,
-            refreshToken: null,
-            scope: null,
-            tokenType: null
+        token: null,
+        loading: {
+            isLoading: false,
         },
-        isLoading: false,
         error: {
             isError: false,
             errorMsg: null,
@@ -53,68 +52,76 @@ export const loginStore = defineStore('loginStore', {
     }),
     getters: ({
         getAuthorizationUrl(): string { return AUTHORIZATION_URL },
-        isAuthorized(): boolean { return !!this.token.accessToken && !!this.token.expiresIn && this.token.expiresIn > 0},
-        isAuthenticated(): boolean { return this.isLoggedIn && !!this.token.accessToken && !!this.token.expiresIn && this.token.expiresIn > 0 },
+        getAuthHeader(): string { return `${this.token?.token_type} ${this.token?.access_token}`},
+        isAuthorized(): boolean { return !!this.token?.access_token && !!this.token?.expires_in && this.token?.expires_in > 0},
+        isAuthenticated(): boolean { return this.isLoggedIn && !!this.token?.access_token && !!this.token.expires_in && this.token.expires_in > 0 },
         isError(): boolean { return this.error.isError },
+        isLoading(): boolean {return this.loading.isLoading}
     }),
     actions: {
         async fetchTokenByCode(code: string): Promise<void> {
             this.$reset()
-            this.isLoading = true
+            if(!code){
+                throw new Error('Failed fetch access token. No code is provided')
+            }
             try {
-                console.log('start fetch access token')
-                const response: AxiosResponse<ITokenResponse> = await axios.post(
+                console.log('Start fetch access token')
+                const response: AxiosResponse<ITokenDTO> = await axios.post(
                     API_URL_FETCH_TOKEN,
                     buildApiUrlSearchParams(code),
                     { headers: API_HEADERS_FETCH_TOKEN }
                 )
                 this.setTokenState(response.data)
+                console.log('Complete fetch access token')
             } catch (error) {
-                const axiosError = error as AxiosError
-                console.error(axiosError)
-                this.setErrorState('failed to fetch jwt access token', ErrorType.ERROR_LOGIN)
+                console.error(error as AxiosError)
+                this.setError('Failed fetch access token', ErrorType.ERROR_LOGIN)
+                throw new Error((error as AxiosError).message)
             } finally {
-                this.isLoading = false
+                this.loading.isLoading = false
             }
         },
         async fetchUserProfile(): Promise<void> {
-            this.isLoading = true
+
+            if(!this.isAuthorized){
+                throw new Error('Failed fetch user profile. no available access token')
+            }
+
             try {
-                console.log('start fetch user profile')
-                const response: AxiosResponse<Object> = await
+                console.log('Start fetch user profile')
+                const response: AxiosResponse<IUserProfileDTO> = await
                     axios.get(API_URL_FETCH_USER_PROFILE, {
                         headers: {
-                            Authorization: `Bearer ${this.token.accessToken}`,
+                            Authorization: `Bearer ${this.token?.access_token}`,
                         },
                     })
-                this.setAppUserProfile(response.data)
+                this.setUserProfile(response.data)
                 this.setIsLoggedIn(true)
+                console.log('Complete fetch user profile')
             } catch (error) {
-                const axiosError = error as AxiosError
-                console.error(axiosError)
-                this.setErrorState('failed to fetch user profile info', ErrorType.ERROR_LOGIN)
-                throw new Error(axiosError.message)
+                console.error(error as AxiosError)
+                this.setError('Failed fetch user profile info', ErrorType.ERROR_LOGIN)
+                throw new Error((error as AxiosError).message)
             } finally {
-                this.isLoading = false
+                this.loading.isLoading = false
             }
         },
-        setErrorState(errorMsg: string, errorType: ErrorType): void {
+        setTokenState(tokenResponse: ITokenDTO): void {
+            this.token = tokenResponse
+        },
+        setUserProfile(userProfile: IUserProfileDTO): void {
+            this.userProfile = userProfile
+        },
+        setIsLoggedIn(isLoggedIn: boolean){
+            this.isLoggedIn = isLoggedIn
+        },
+        setIsLoading(isLoading: boolean){
+            this.loading.isLoading = isLoading
+        },
+        setError(errorMsg: string, errorType: ErrorType): void {
             this.error.isError = true
             this.error.errorMsg = errorMsg
             this.error.errorType = errorType
         },
-        setTokenState(tokenResponse: ITokenResponse): void {
-            this.token.accessToken = tokenResponse.access_token ?? null
-            this.token.refreshToken = tokenResponse.refresh_token ?? null
-            this.token.scope = tokenResponse.scope ?? null
-            this.token.expiresIn = tokenResponse.expires_in ?? null
-            this.token.tokenType = tokenResponse.token_type ?? null
-        },
-        setAppUserProfile(appUserPofile: Object): void {
-            this.appUserProfile = appUserPofile
-        },
-        setIsLoggedIn(isLoggedIn: boolean){
-            this.isLoggedIn = isLoggedIn
-        }
     }
 })

@@ -1,17 +1,8 @@
-import type { IErrorState } from "./IErrorState";
-
-export interface IToken {
-    accessToken: string | null,
-    refreshToken: string | null,
-    expiresIn: number | null,
-    scope: string | null,
-    tokenType: string | null
-}
+import type { IUserProfileDTO } from "@/dto/response/IUserProfileDTO";
+import type { ITokenDTO } from "@/dto/response/ITokenDTO";
 
 export interface ILoginState {
-    appUserProfile: Object | null
+    userProfile: IUserProfileDTO | null
+    token: ITokenDTO | null,
     isLoggedIn: boolean,
-    token: IToken,
-    isLoading: boolean,
-    error: IErrorState
 }

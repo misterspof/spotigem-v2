@@ -5,10 +5,10 @@
 
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { loginStore } from '@/stores/LoginStore'
+import { useLoginStore } from '@/stores/LoginStore'
 import axios from 'axios'
 
-const store = loginStore()
+const loginStore = useLoginStore()
 
 export interface Props {
     pageName: string
@@ -18,16 +18,10 @@ const router = useRouter()
 const code = router.currentRoute.value.query.code as string
 
 // When the component is mounted try to fetch the access token and refresh token
-onMounted(() => {
-
-    if (!code) {
-        console.log('Error failed to fetch code')
-        router.push('/login')
-    }
-    store.fetchTokenByCode(code)
+onMounted(async () => {
+    await loginStore.fetchTokenByCode(code)
     router.push('/login')
 });
-
 
 defineProps<Props>()
 

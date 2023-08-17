@@ -81,8 +81,8 @@ const defaultImageProps = (): IImageProps => ({
 <script setup lang="ts">
 
 // imports
-import { onMounted, reactive } from 'vue'
-import { loginStore } from '@/stores/LoginStore';
+import { onActivated, onMounted, reactive, ref } from 'vue'
+import { useLoginStore } from '@/stores/LoginStore';
 import MainPageContent from '@/components/common/layout/MainPageContent.vue';
 import { Color } from '@/models/style/ColorModel'
 import type { IMainContentPageProps } from '@/components/common/layout/MainPageContent.vue';
@@ -96,6 +96,7 @@ import Spinner, { type ISpinnerProps } from '@/components/common/icon/custom/Spi
 import { IconPathMdi } from '@/models/style/IconModel';
 import { BorderWidth } from '@/models/style/BorderModel';
 import { useRouter } from 'vue-router';
+import Error from '@/components/common/error/Error.vue';
 
 // props variables
 const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
@@ -105,31 +106,40 @@ const spinnerProps = reactive<ISpinnerProps>(defaultSpinnerProps())
 const hoverOnButtonProps = reactive<IButtonProps>(defaultHoverOnButtonProps())
 
 // pinia store
-const store = loginStore()
+const loginStore = useLoginStore()
 
 // vue router 
 const router = useRouter()
 
-// hook methods 
 onMounted(() => {
     spotifyLogin()
 })
 
 // methods
 const spotifyLogin = async () => {
-    if(store.isAuthorized && !store.isError){
+    if(loginStore.isAuthorized && !loginStore.isError){
         try{
-            console.log('start to fetch user profile info')
-            await store.fetchUserProfile()
-            router.push('/home')
+            loginStore.setIsLoading(true)
+            await fetchUserProfileAfterDelay(2)
+            router.push('/home/')
         }catch(error){
-            console.log(`some error occurred ${store.error.errorMsg}`)
+            console.log(`some error occurred ${loginStore.error.errorMsg}`)
         }
     }
 }
 
+const fetchUserProfileAfterDelay = (delay:number) => {
+    return new Promise<void>((resolve) => {
+        setTimeout(async () => {
+            await loginStore.fetchUserProfile();
+            resolve();
+        }, delay * 1000);
+    });
+};
+
+
 const spotifySSO = () => {
-    window.location.href = store.getAuthorizationUrl
+    window.location.href = loginStore.getAuthorizationUrl
 }
 const handleHoverOn = () => {
     if (loginButtonProps.style){
@@ -150,8 +160,8 @@ const handleHoverOff = () => {
 
 <template>
     <MainPageContent :style="mainPageContentProps.style">
-        <Image :src="imageProps.src" :style="imageProps.style"></Image>
-        <Button v-if="!store.isLoading"
+        <Image  v-if="!loginStore.isLoading" :src="imageProps.src" :style="imageProps.style"></Image>
+        <Button  v-if="!loginStore.isLoading"
             :style="loginButtonProps.style" 
             :placeholder="'Continue With Spotify'"
             :iconMdi="loginButtonProps.iconMdi" 
@@ -160,8 +170,8 @@ const handleHoverOff = () => {
             @hoverOff="handleHoverOff"
         >
         </Button>
-        <Spinner v-if="store.isLoading && !store.isError" :style="spinnerProps.style"></Spinner>
-        {{ store.appUserProfile }}
+        <Error v-if="loginStore.isError && loginStore.error.errorMsg" :errorMsg="loginStore.error.errorMsg"></Error>
+        <Spinner v-if="loginStore.isLoading && !loginStore.isError" :style="spinnerProps.style"></Spinner>
     </MainPageContent>
 </template>
 

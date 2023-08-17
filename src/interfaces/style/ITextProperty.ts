@@ -1,5 +1,4 @@
 import type { Color } from '@/models/style/ColorModel'
-import { SizeValue } from '@/models/style/SizingModel'
 import type { FontSize, TextAlign, FontFamily, FontWeight, LineHeight, LetterSpacing, TextDecoration, TextTransform } from '@/models/style/TextModel'
 
 export interface ITextProperty {

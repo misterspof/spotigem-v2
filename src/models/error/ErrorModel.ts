@@ -1,5 +1,7 @@
 export const ErrorType = {
-    ERROR_LOGIN: 'EL001',
+    ERROR_LOGIN: 'ERROR_LOGIN',
+    ERROR_USER_PLAYLIST: 'ERROR_FETCH_USER_PLAYLIST',
+    ERROR_FETCH_GENRES_SEED: 'ERROR_FETCH_GENRES_SEEDS'
 } as const
 
 export type ErrorType = typeof ErrorType[keyof typeof ErrorType]

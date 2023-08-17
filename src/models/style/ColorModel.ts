@@ -15,6 +15,7 @@ export const Color = {
     GRAY_1: '#CACACAB9',
     GRAY_2: '#B3B3B3',
     GRAY_3: '#A7A7A7',
+    RED_ERROR: '#913939'
 } as const;
 
 export type Color = typeof Color[keyof typeof Color];
