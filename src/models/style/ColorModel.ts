@@ -5,6 +5,7 @@ export const Color = {
     WHITE_1: '#F8F8F8',
     WHITE_2: '#F2F1F1',
     WHITE_3: '#EFEFEF',
+    BLACK_SOLID: '#000000',
     BLACK: '#121212',
     BLACK_1: '#181818',
     BLACK_2: '#191414',

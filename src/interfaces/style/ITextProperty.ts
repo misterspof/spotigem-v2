@@ -1,4 +1,5 @@
 import type { Color } from '@/models/style/ColorModel'
+import type { SizeNoUnit } from '@/models/style/SizingModel'
 import type { FontSize, TextAlign, FontFamily, FontWeight, LineHeight, LetterSpacing, TextDecoration, TextTransform } from '@/models/style/TextModel'
 
 export interface ITextProperty {
@@ -6,7 +7,7 @@ export interface ITextProperty {
     fontSize?: FontSize | string
     textAlign?: TextAlign
     fontFamily?: FontFamily
-    fontWeight?: FontWeight
+    fontWeight?: FontWeight | SizeNoUnit
     lineHeight?: LineHeight
     letterSpacing?: LetterSpacing
     textDecoration?: TextDecoration

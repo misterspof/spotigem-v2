@@ -3,8 +3,7 @@ import type { Cursor } from '@/models/style/CursorModel'
 import type { Outline } from '@/models/style/OutlineModel'
 import type { TextDecoration } from '@/models/style/TextModel'
 
-export interface ILinkProperties {
-    href: string
+export interface ILinkProperty {
     color?: Color
     textDecoration?: TextDecoration
     cursor?: Cursor
@@ -12,7 +11,6 @@ export interface ILinkProperties {
 }
 
 export const LinkCssMap = {
-    href: 'href',
     color: 'color',
     textDecoration: 'text-decoration',
     cursor: 'cursor',

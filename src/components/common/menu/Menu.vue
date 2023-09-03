@@ -8,6 +8,11 @@ const defaultFlex = (): IFlexProperty => ({
     gap: new SizeValue(10, Unit.PX),
     wrap: Wrap.NOWRAP,
 })
+
+const defaultSizing = (): ISizingProperty => ({
+    width: new SizeValue(100, Unit.PRC)
+})
+
 </script>
 
 <script setup lang="ts">
@@ -19,21 +24,24 @@ import { AlignItems, Direction, FlexDisplay, JustifyContent, Wrap } from '@/mode
 import { SizeValue, Unit } from '@/models/style/SizingModel';
 import { reactive, ref, watch } from 'vue';
 import Item from './Item.vue';
+import type { ISizingProperty } from '@/interfaces/style/ISizingProperty';
 
 export interface IMenuProps {
     items: IItemProps[],
     showIcons?: boolean,
-    showText?: boolean,
+    showTexts?: boolean,
     style?: {
-        flex?: IFlexProperty
+        flex?: IFlexProperty,
+        sizing?: ISizingProperty,
     }
 }
 
 const props = withDefaults(defineProps<IMenuProps>(), {
     showIcons: true,
-    showText: true,
+    showTexts: true,
     style: (): Object | IComponentProperty => ({
-        flex: defaultFlex()
+        flex: defaultFlex(),
+        sizing: defaultSizing()
     })
 })
 
@@ -46,7 +54,9 @@ const cssStyle = ref<string>()
 watch(
     [() => props.style],
     () => {
-        componentProperty.flex = { ...defaultFlex(), ...props.style.flex }
+        componentProperty.flex = { ...defaultFlex(), ...props.style.flex },
+        componentProperty.sizing = { ...defaultSizing(), ...props.style.sizing }
+
         cssStyle.value = printStyle.call(componentProperty)
     },
     { immediate: true, deep: true }
@@ -56,6 +66,6 @@ watch(
 
 <template>
     <div :style="cssStyle">
-        <Item v-for="item in items" :key="item.textProperty.text" v-bind="item" :showText="showText" :showIcon="showIcons"></Item>
+        <Item v-for="item in items" :key="item.textProperty.text" v-bind="{...{showIcon: props.showIcons, showText: props.showTexts}, ...item}"></Item>
     </div>
 </template>

@@ -1,3 +1,20 @@
+<template>
+    <PageContent :style="mainPageContentProps.style">
+        <Image  v-if="!loginStore.isLoading" :src="imageProps.src" :style="imageProps.style"></Image>
+        <Button  v-if="!loginStore.isLoading"
+            :style="loginButtonProps.style" 
+            :placeholder="'Continue With Spotify'"
+            :iconMdi="loginButtonProps.iconMdi" 
+            @click="spotifySSO" 
+            @hoverOn="handleHoverOn" 
+            @hoverOff="handleHoverOff"
+        >
+        </Button>
+        <Error v-if="loginStore.isError && loginStore.error.errorMsg" :errorMsg="loginStore.error.errorMsg"></Error>
+        <Spinner v-if="loginStore.isLoading && !loginStore.isError" :style="spinnerProps.style"></Spinner>
+    </PageContent>
+</template>
+
 <script lang="ts">
 
 // default props
@@ -82,9 +99,8 @@ const defaultImageProps = (): IImageProps => ({
 
 import {onMounted, reactive} from 'vue'
 import { useLoginStore } from '@/stores/LoginStore';
-import MainPageContent from '@/components/common/layout/MainPageContent.vue';
 import { Color } from '@/models/style/ColorModel'
-import type { IMainContentPageProps } from '@/components/common/layout/MainPageContent.vue';
+import type { IMainContentPageProps } from '@/components/common/layout/PageContent.vue';
 import { AlignItems, JustifyContent } from '@/models/style/FlexModel';
 import type { IFlexProperty } from '@/interfaces/style/IFlexProperty';
 import { SizeNoUnit, SizeValue, Unit } from '@/models/style/SizingModel';
@@ -96,6 +112,7 @@ import { IconPathMdi } from '@/models/style/IconModel';
 import { BorderWidth } from '@/models/style/BorderModel';
 import { useRouter } from 'vue-router';
 import Error from '@/components/common/error/Error.vue';
+import PageContent from '@/components/common/layout/PageContent.vue';
 
 const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
 const imageProps = reactive<IImageProps>(defaultImageProps())
@@ -151,20 +168,5 @@ const handleHoverOff = () => {
 </script>
 
 
-<template>
-    <MainPageContent :style="mainPageContentProps.style">
-        <Image  v-if="!loginStore.isLoading" :src="imageProps.src" :style="imageProps.style"></Image>
-        <Button  v-if="!loginStore.isLoading"
-            :style="loginButtonProps.style" 
-            :placeholder="'Continue With Spotify'"
-            :iconMdi="loginButtonProps.iconMdi" 
-            @click="spotifySSO" 
-            @hoverOn="handleHoverOn" 
-            @hoverOff="handleHoverOff"
-        >
-        </Button>
-        <Error v-if="loginStore.isError && loginStore.error.errorMsg" :errorMsg="loginStore.error.errorMsg"></Error>
-        <Spinner v-if="loginStore.isLoading && !loginStore.isError" :style="spinnerProps.style"></Spinner>
-    </MainPageContent>
-</template>
+
 

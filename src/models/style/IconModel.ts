@@ -35,7 +35,7 @@ export const IconPathMdi = {
     MENU: mdiMenu,
     PLAYLIST: mdiPlaylistMusic,
     SETTINGS: mdiCogOutline,
-    SONT: mdiMusic,
+    TRACK: mdiMusic,
     SPOTIFY: mdiSpotify,
 } as const
 

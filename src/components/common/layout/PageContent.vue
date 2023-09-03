@@ -26,6 +26,14 @@ const defaultBackground = (): IBackgroundProperty => ({
   backgroundColor: Color.WHITE,
 })
 
+const defaultBorder = (): IBorderProperty => ({
+  borderRadius: new SizeValue(0, Unit.PX)
+})
+
+const defaultScroll = (): IScrollProperty => ({
+  overflowX: 'hidden'
+})
+
 </script>
 
 <script setup lang="ts">
@@ -42,13 +50,18 @@ import type { ISizingProperty } from '@/interfaces/style/ISizingProperty';
 import type { IComponentProperty } from '@/interfaces/style/IComponentProperty';
 import { printStyle } from '@/interfaces/style/IComponentProperty';
 import { reactive, ref, watch } from 'vue';
+import type { IBorderProperty } from '@/interfaces/style/IBorderProperty';
+import type { IScrollProperty } from '@/interfaces/style/IScrollProperty';
+import { BorderRadius } from '@/models/style/BorderModel';
 
 // Basic interface for page content layout
 export interface IMainContentPageProps {
   style?: {
     flex?: IFlexProperty,
     sizing?: ISizingProperty,
-    background?: IBackgroundProperty
+    background?: IBackgroundProperty,
+    border?: IBorderProperty,
+    scroll?: IScrollProperty
   }
 }
 
@@ -58,7 +71,8 @@ const props = withDefaults(defineProps<IMainContentPageProps>(), {
   style: (): IComponentProperty => ({
     flex: defaultFlex(),
     sizing: defaultSizing(),
-    background: defaultBackground()
+    background: defaultBackground(),
+    border: defaultBorder()
   })
 })
 
@@ -66,7 +80,9 @@ const props = withDefaults(defineProps<IMainContentPageProps>(), {
 const componentProperty = reactive<IComponentProperty>({
   flex: props.style.flex,
   background: props.style.background,
-  sizing: props.style.sizing
+  sizing: props.style.sizing,
+  border: props.style.border,
+  scroll: props.style.scroll
 })
 
 // Reppresent the cssStyle string generate by the print style method
@@ -79,6 +95,9 @@ watch(
     componentProperty.flex = { ...defaultFlex(), ...props.style.flex }
     componentProperty.background = { ...defaultBackground(), ...props.style.background }
     componentProperty.sizing = { ...defaultSizing(), ...props.style.sizing }
+    componentProperty.border = { ...defaultBorder(), ...props.style.border }
+    componentProperty.scroll = { ...defaultScroll(), ...props.style.scroll }
+
     cssStyle.value = printStyle.call(componentProperty)
   },
   { immediate: true, deep: true }
