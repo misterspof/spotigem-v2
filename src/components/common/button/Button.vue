@@ -4,7 +4,6 @@
         @mouseover="emit('hoverOn')"
         @mouseleave="emit('hoverOff')"
         >
-        <!--<component v-if="icon && icon.iconProps && icon.iconType" :is="icon.iconType" v-bind="shallowRef({...icon.iconProps})"></component>-->
         <IconMdi v-if="iconMdi" v-bind="iconMdi" ></IconMdi>
         <Txt :text="placeholder" :style="{text: style.text}"></Txt>
     </div>
@@ -45,27 +44,18 @@ const defaultText = (): ITextProperty => ({
 </script>
 <script setup lang="ts">
 
-// import vue features
-import { reactive, ref, watch, type DefineComponent, shallowRef } from 'vue'
-
-// import models
+import { reactive, ref, watch} from 'vue'
 import { Color } from '@/models/style/ColorModel'
 import { FlexDisplay, Direction, AlignItems, JustifyContent, Wrap } from '@/models/style/FlexModel'
 import { SizeValue, Unit } from '@/models/style/SizingModel'
-// import { IconType } from '@/models/style/IconModel'
-
-// import types
 import type { IBackgroundProperty } from '@/interfaces/style/IBackgroundProperty'
 import type { IBorderProperty } from '@/interfaces/style/IBorderProperty'
 import { type IComponentProperty, printStyle } from '@/interfaces/style/IComponentProperty'
 import type { IFlexProperty } from '@/interfaces/style/IFlexProperty'
 import type { ISizingProperty } from '@/interfaces/style/ISizingProperty'
 import type { ITextProperty } from '@/interfaces/style/ITextProperty'
-
-// import compoents
 import IconMdi from '@/components/common/icon/mdi/IconMdi.vue'
 import Txt from '@/components/common/text/Txt.vue'
-import type { IconPathMdi } from '@/models/style/IconModel'
 import type { IIconMdi } from '@/components/common/icon/mdi/IconMdi.vue'
 
 export interface IButtonProps {
@@ -98,7 +88,6 @@ const componentProperty = reactive<IComponentProperty>({
     background: props.style.background,
     sizing: props.style.sizing,
     border: props.style.border,
-    // text: props.style.text
 })
 
 const cssStyle = ref<string>()
@@ -110,12 +99,10 @@ watch(
         componentProperty.background = { ...defaultBackground(), ...props.style.background }
         componentProperty.sizing = { ...defaultSizing(), ...props.style.sizing }
         componentProperty.border = { ...defaultBorder(), ...props.style.border }
-        // componentProperty.text = { ...defaultText(), ...props.style.text }
         cssStyle.value = printStyle.call(componentProperty)
     },
     { immediate: true, deep: true }
 )
-
 </script>
 
 <style scoped>

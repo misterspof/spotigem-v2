@@ -1,49 +1,55 @@
 <template>
-    <div>{{ pageName }}</div>
-    <div>{{ loginStore.userProfile }}</div>
-    <div><br></div>
-    <div>{{ genreStore.genres }}</div>
-    <!--<div v-for="playlist in playlistStore.userPlaylist?.items ?? []">
-        <div>{{ playlist.name }}</div>
-        <div>{{ playlist.description }}</div>
-        <div>{{ playlist.type }}</div>
-        <div> {{ playlist.id }}</div>
-        <div> {{ playlist.tracks }}</div>
-        <div> {{ playlist.uri }}</div>
-        <div v-if="playlist.images.length > 0">
-            <img :src="playlist.images[0].url" width="100"> 
-        </div>  
-    </div>-->
+<Menu :items="defaultMenuProps().items" :style="defaultMenuProps().style"></Menu>
 </template>
 
-<script setup lang="ts">
-import { useLoginStore } from '@/stores/LoginStore';
-import { playlistStore as usePlaylistStore } from '@/stores/PlaylistStore';
-import { useGenreStore} from '@/stores/GenreStore';
-import { onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+<script lang="ts">
 
-// props variables
+const defaultMenuProps = (): IMenuProps => ({
+    items: [
+        {textProperty: {text: 'Artist'}, iconProperty: {iconPath: IconPathMdi.ARTIST}},
+        {textProperty: {text: 'Album'}, iconProperty: {iconPath: IconPathMdi.ALBUM} },
+        {textProperty: {text: 'Playlist'}, iconProperty: {iconPath: IconPathMdi.PLAYLIST} },
+    ],
+    style: {
+        flex: {
+            direction: Direction.ROW
+        } as IFlexProperty
+    }
+})
+
+</script>
+
+
+<script setup lang="ts">
+
+import { useLoginStore } from '@/stores/LoginStore'
+import { playlistStore as usePlaylistStore } from '@/stores/PlaylistStore'
+import { useGenreStore} from '@/stores/GenreStore'
+import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import type { IMenuProps } from '@/components/common/menu/Menu.vue'
+import { IconPathMdi } from '@/models/style/IconModel'
+import Menu from '@/components/common/menu/Menu.vue'
+import { Color } from '@/models/style/ColorModel'
+import type { IFlexProperty } from '@/interfaces/style/IFlexProperty'
+import { Direction } from '@/models/style/FlexModel'
+
 export interface Props{
     pageName: string
 }
+
 defineProps<Props>()
 
-// vue router
 const router = useRouter()
-
 const loginStore = useLoginStore()
 const playlistStore = usePlaylistStore()
 const genreStore = useGenreStore()
 
-// hook methods 
 onMounted(() => {
     fetchUserPlaylist()
     fetchGenres()
 })
 
-
-// methods
 const fetchGenres = async () => {
     if(loginStore.isAuthorized && !loginStore.isError){
         try{
@@ -65,8 +71,3 @@ const fetchUserPlaylist = async () => {
 }
 
 </script>
-
-<style scoped>
-
-
-</style>

@@ -2,7 +2,6 @@
     <div :style="cssStyle"> {{ text }} </div>
 </template>
 
-
 <script setup lang="ts">
 
 import { printStyle, type IComponentProperty } from '@/interfaces/style/IComponentProperty';

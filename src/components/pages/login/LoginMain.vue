@@ -80,8 +80,7 @@ const defaultImageProps = (): IImageProps => ({
 </script>
 <script setup lang="ts">
 
-// imports
-import { onActivated, onMounted, reactive, ref } from 'vue'
+import {onMounted, reactive} from 'vue'
 import { useLoginStore } from '@/stores/LoginStore';
 import MainPageContent from '@/components/common/layout/MainPageContent.vue';
 import { Color } from '@/models/style/ColorModel'
@@ -98,24 +97,18 @@ import { BorderWidth } from '@/models/style/BorderModel';
 import { useRouter } from 'vue-router';
 import Error from '@/components/common/error/Error.vue';
 
-// props variables
 const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
 const imageProps = reactive<IImageProps>(defaultImageProps())
 const loginButtonProps = reactive<IButtonProps>(defaultLoginButtonProps())
 const spinnerProps = reactive<ISpinnerProps>(defaultSpinnerProps())
 const hoverOnButtonProps = reactive<IButtonProps>(defaultHoverOnButtonProps())
-
-// pinia store
 const loginStore = useLoginStore()
-
-// vue router 
 const router = useRouter()
 
 onMounted(() => {
     spotifyLogin()
 })
 
-// methods
 const spotifyLogin = async () => {
     if(loginStore.isAuthorized && !loginStore.isError){
         try{

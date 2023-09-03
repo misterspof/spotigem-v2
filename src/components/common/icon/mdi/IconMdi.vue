@@ -28,7 +28,7 @@ export interface IIconMdi {
 }
 
 const props = withDefaults(defineProps<IIconMdi>(),{
-    color: Color.WHITE,
+    color: Color.BLACK,
     rotate: Rotate.NONE
 })
 
