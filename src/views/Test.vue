@@ -1,39 +1,10 @@
 <template>
-    <h1> Test Compoent page </h1>
-    <div style="margin: 20px; justify-content: flex-start; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
-        
-        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
-            <h2>Icons</h2>
-            <IconMdi :type="icon" :color="Color.BLACK" v-for="icon in IconType" :key="icon"></IconMdi>
-        </div>
-        
-
-    </div>
+    <TestMain></TestMain>
 </template>
 
 <script setup lang="ts">
 
-import IconCircleSpinner from '@/components/common/icon/IconCircleSpinner.vue';
-import type { IIconMdi } from '@/components/common/icon/IconMdi.vue';
-import IconMdi from '@/components/common/icon/IconMdi.vue'
-import { Color } from '@/models/style/ColorModel';
-import { IconSize } from '@/models/style/IconModel';
-import { IconType } from '@/models/style/IconModel';
-
-const iconHome: IIconMdi = {
-    type: IconType.HOME,
-}
-
-//import Menu from '@/components/common/menu/Menu.vue'
-
-// const itemList = ref<Array<IItem>>([
-//     { name: 'Home', icon: {component: markRaw(IconHome), props: {color: Color.BLACK, size: 22}}, size: '18px', link: '/home', color: Color.BLACK},
-//     { name: 'Account', icon: {component: markRaw(IconAccount), props: {color: Color.BLACK, size: 22}}, size: '18px', link: '/', color: Color.BLACK},
-//     { name: 'Playlist', icon: {component: markRaw(IconPlaylist), props: {color: Color.BLACK, size: 22}}, size: '18px', link: '/playlist', color: Color.BLACK},
-//     { name: 'Artist', icon: {component: markRaw(IconArtist), props: {color: Color.BLACK, size: 22}}, size: '18px', link: '/artist', color: Color.BLACK},
-//     { name: 'Album', icon: {component: markRaw(IconAlbum), props: {color: Color.BLACK, size: 22}}, size: '18px', link: '/artist', color: Color.BLACK},
-//     { name: 'Song', icon: {component: markRaw(IconSong), props: {color: Color.BLACK, size: 22}}, link: '/artist', color: Color.BLACK}
-// ])
+import TestMain from '@/components/pages/test/TestMain.vue'
 
 </script>
 

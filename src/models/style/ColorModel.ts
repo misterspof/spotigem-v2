@@ -1,4 +1,6 @@
 export const Color = {
+    TRANSPARENT: 'trasparent',
+    INHERIT: 'inherit',
     GREEN: '#1DB954',
     GREEN_1: '#1ED760',
     WHITE: '#FFFFFF',

@@ -1,35 +1,25 @@
 <template>
     <PageContent v-bind="defaultPageLayout()">
-        <Sidebar></Sidebar>
+        <Sidebar :selected="PageName.HOME"></Sidebar>
         <PageContent v-bind="defaultMainPageContentProps()">
                 <Menu v-bind="defaultMenuProps()"></Menu>
-                <Menu v-bind="defaultMenuProps()"></Menu>
-           
-                <Menu v-bind="defaultMenuProps()"></Menu>
-                <Menu v-bind="defaultMenuProps()"></Menu>
-                <Menu v-bind="defaultMenuProps()"></Menu>
-                <Menu v-bind="defaultMenuProps()"></Menu>
-
-                <Menu v-bind="defaultMenuProps()"></Menu>
-
-                <Menu v-bind="defaultMenuProps()"></Menu>
-
-                <Menu v-bind="defaultMenuProps()"></Menu>
-
-                <Menu v-bind="defaultMenuProps()"></Menu>
-
-                <Menu v-bind="defaultMenuProps()"></Menu>
-
-                <Menu v-bind="defaultMenuProps()"></Menu>
-
-                <Menu v-bind="defaultMenuProps()"></Menu>
-
-
         </PageContent>
     </PageContent> 
 </template>
 
 <script lang="ts">
+
+const defaultStyleSidebar = () => ({
+    style: {
+        flex: {
+            display: Display.FLEX,
+            direction: Direction.ROW,
+            justify: JustifyContent.FLEX_END,
+            align: AlignItems.FLEX_START,
+            gap: new SizeValue(1, Unit.PRC)
+        } as IFlexProperty,
+    }
+})
 
 const defaultPageLayout = (): IMainContentPageProps => ({
     style: {
@@ -41,15 +31,15 @@ const defaultPageLayout = (): IMainContentPageProps => ({
             direction: Direction.ROW,
             justify: JustifyContent.FLEX_START,
             align: AlignItems.FLEX_START,
-            gap: new SizeValue(1, Unit.PRC)
+            gap: new SizeValue(10, Unit.PX)
         } as IFlexProperty,
         sizing: {
             height: new SizeValue(100, Unit.VH),
             width: new SizeValue(100, Unit.PRC),
-            paddingLeft: new SizeValue(1, Unit.PRC),
-            paddingTop: new SizeValue(1, Unit.PRC),
-            paddingBottom: new SizeValue(1, Unit.PRC),
-            paddingRight: new SizeValue(1, Unit.PRC),
+            paddingLeft: new SizeValue(10, Unit.PX),
+            paddingTop: new SizeValue(10, Unit.PX),
+            paddingBottom: new SizeValue(10, Unit.PX),
+            paddingRight: new SizeValue(10, Unit.PX),
             margin: new SizeValue(0, Unit.PX),
         }
     }
@@ -108,13 +98,13 @@ import { IconPathMdi } from '@/models/style/IconModel'
 import Menu from '@/components/common/menu/Menu.vue'
 import type { IFlexProperty } from '@/interfaces/style/IFlexProperty'
 import { AlignItems, Direction, Gap, JustifyContent } from '@/models/style/FlexModel'
-import Sidebar from '@/components/common/navbar/Sidebar.vue'
+import Sidebar, { type ISidebar } from '@/components/common/navbar/Sidebar.vue'
 import MainPageContent, { type IMainContentPageProps } from '@/components/common/layout/PageContent.vue'
 import { Unit, SizeValue, Margin } from '@/models/style/SizingModel'
 import { Color } from '@/models/style/ColorModel'
 import PageContent from '@/components/common/layout/PageContent.vue'
 import { Display } from '@/models/style/LayoutModel'
-import { CONNREFUSED } from 'dns'
+import { PageName } from '@/models/page/PageModel'
 
 export interface Props{
     pageName: string
