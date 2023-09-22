@@ -1,5 +1,7 @@
 <template>
-  <div :style="cssStyle"><img :width="style.width" :height="style.height" :src="src" ></div>
+  <div :style="cssStyle">
+    <img :width="style.width" :height="style.height" :src="src" >
+  </div>
 </template>
 
 <script setup lang="ts">

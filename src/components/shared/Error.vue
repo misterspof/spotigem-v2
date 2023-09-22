@@ -14,7 +14,7 @@ const defaultText = (): ITextProperty => ({
 <script setup lang="ts">
 
 import type { ITextProperty } from '@/interfaces/style/ITextProperty';
-import Txt from '../text/Txt.vue';
+import Txt from '@/components/shared/Txt.vue';
 import type { IComponentProperty } from '@/interfaces/style/IComponentProperty';
 import { SizeValue, Unit } from '@/models/style/SizingModel';
 import { Color } from '@/models/style/ColorModel';

@@ -1,6 +1,6 @@
 
 <template>
-  <HomeMain :pageName="'Home'"></HomeMain>
+  <HomeMain></HomeMain>
 </template>
 
 <script setup lang="ts">

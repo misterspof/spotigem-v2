@@ -100,19 +100,19 @@ const defaultImageProps = (): IImageProps => ({
 import {onMounted, reactive} from 'vue'
 import { useLoginStore } from '@/stores/LoginStore';
 import { Color } from '@/models/style/ColorModel'
-import type { IMainContentPageProps } from '@/components/common/layout/PageContent.vue';
+import type { IMainContentPageProps } from '@/components/common/PageContent.vue';
 import { AlignItems, JustifyContent } from '@/models/style/FlexModel';
 import type { IFlexProperty } from '@/interfaces/style/IFlexProperty';
 import { SizeNoUnit, SizeValue, Unit } from '@/models/style/SizingModel';
-import Button, { type IButtonProps } from '@/components/common/button/Button.vue';
+import Button, { type IButtonProps } from '@/components/shared/Button.vue';
 import logoUrl from '@/assets/logo/logo-full.png'
-import Image, { type IImageProps } from '@/components/common/img/Image.vue';
-import Spinner, { type ISpinnerProps } from '@/components/common/icon/custom/Spinner.vue';
+import Image, { type IImageProps } from '@/components/shared/Image.vue';
+import Spinner, { type ISpinnerProps } from '@/components/shared/Spinner.vue';
 import { IconPathMdi } from '@/models/style/IconModel';
 import { BorderWidth } from '@/models/style/BorderModel';
 import { useRouter } from 'vue-router';
-import Error from '@/components/common/error/Error.vue';
-import PageContent from '@/components/common/layout/PageContent.vue';
+import Error from '@/components/shared/Error.vue';
+import PageContent from '@/components/common/PageContent.vue';
 
 const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
 const imageProps = reactive<IImageProps>(defaultImageProps())
@@ -151,6 +151,7 @@ const fetchUserProfileAfterDelay = (delay:number) => {
 const spotifySSO = () => {
     window.location.href = loginStore.getAuthorizationUrl
 }
+
 const handleHoverOn = () => {
     if (loginButtonProps.style){
         loginButtonProps.style = { ...defaultHoverOnButtonProps().style, ...hoverOnButtonProps.style }

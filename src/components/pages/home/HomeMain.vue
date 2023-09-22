@@ -1,6 +1,6 @@
 <template>
     <PageContent v-bind="defaultPageLayout()">
-        <Sidebar :selected="PageName.HOME"></Sidebar>
+        <Sidebar :selectedPage="PageName.HOME"></Sidebar>
         <PageContent v-bind="defaultMainPageContentProps()">
                 <Menu v-bind="defaultMenuProps()"></Menu>
         </PageContent>
@@ -93,24 +93,18 @@ import { playlistStore as usePlaylistStore } from '@/stores/PlaylistStore'
 import { useGenreStore} from '@/stores/GenreStore'
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import type { IMenuProps } from '@/components/common/menu/Menu.vue'
+import type { IMenuProps } from '@/components/shared/Menu.vue'
 import { IconPathMdi } from '@/models/style/IconModel'
-import Menu from '@/components/common/menu/Menu.vue'
+import Menu from '@/components/shared/Menu.vue'
 import type { IFlexProperty } from '@/interfaces/style/IFlexProperty'
 import { AlignItems, Direction, Gap, JustifyContent } from '@/models/style/FlexModel'
-import Sidebar, { type ISidebar } from '@/components/common/navbar/Sidebar.vue'
-import MainPageContent, { type IMainContentPageProps } from '@/components/common/layout/PageContent.vue'
+import Sidebar, { type ISidebar } from '@/components/common/Sidebar.vue'
+import MainPageContent, { type IMainContentPageProps } from '@/components/common/PageContent.vue'
 import { Unit, SizeValue, Margin } from '@/models/style/SizingModel'
 import { Color } from '@/models/style/ColorModel'
-import PageContent from '@/components/common/layout/PageContent.vue'
+import PageContent from '@/components/common/PageContent.vue'
 import { Display } from '@/models/style/LayoutModel'
 import { PageName } from '@/models/page/PageModel'
-
-export interface Props{
-    pageName: string
-}
-
-defineProps<Props>()
 
 const router = useRouter()
 const loginStore = useLoginStore()

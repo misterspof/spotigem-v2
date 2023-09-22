@@ -6,7 +6,6 @@
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useLoginStore } from '@/stores/LoginStore'
-import axios from 'axios'
 
 const loginStore = useLoginStore()
 

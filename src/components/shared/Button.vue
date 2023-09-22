@@ -54,9 +54,9 @@ import { type IComponentProperty, printStyle } from '@/interfaces/style/ICompone
 import type { IFlexProperty } from '@/interfaces/style/IFlexProperty'
 import type { ISizingProperty } from '@/interfaces/style/ISizingProperty'
 import type { ITextProperty } from '@/interfaces/style/ITextProperty'
-import IconMdi from '@/components/common/icon/mdi/IconMdi.vue'
-import Txt from '@/components/common/text/Txt.vue'
-import type { IIconMdi } from '@/components/common/icon/mdi/IconMdi.vue'
+import IconMdi from '@/components/shared/IconMdi.vue'
+import Txt from '@/components/shared/Txt.vue'
+import type { IIconMdi } from '@/components/shared/IconMdi.vue'
 
 export interface IButtonProps {
     placeholder?: string,

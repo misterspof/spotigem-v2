@@ -5,7 +5,7 @@ import { type IBorderProperty, BorderCssMap } from '@/interfaces/style/IBorderPr
 import { type ITextProperty, TextCssMap } from '@/interfaces/style/ITextProperty'
 import { type IScrollProperty, ScrollCssMap } from './IScrollProperty'
 import { type IBackgroundProperty, BackgroundCssMap } from './IBackgroundProperty'
-import { type ILinkProperties, LinkCssMap } from './ILinkProperty'
+import { type ILinkProperty, LinkCssMap } from './ILinkProperty'
 
 // import utility
 import { generateCSS } from '@/utils/CssUtility'
@@ -17,10 +17,10 @@ export interface IComponentProperty {
   text?: ITextProperty
   scroll?: IScrollProperty
   background?: IBackgroundProperty
-  link?: ILinkProperties
+  link?: ILinkProperty
 }
 
-export function printStyle (this: IComponentProperty): string {
+export const printStyle = function (this: IComponentProperty): string {
   let css = '';
 
   // Generate CSS for flex property
