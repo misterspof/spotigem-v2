@@ -16,7 +16,7 @@ const API_URL_FETCH_USER_PLAYLIST = 'https://api.spotify.com/v1/users/{id_user}/
 
 const loginStore = useLoginStore()
 
-export const playlistStore = defineStore('playlistStore', {
+export const usePlaylistStore = defineStore('usePlaylistStore', {
 
     state: (): IPlaylistState & ILoadingState & IErrorState => ({
         userPlaylist: null,

@@ -1,7 +1,7 @@
 <template>
-    <PageContent :style="mainPageContentProps.style">
+    <ContentLayout :style="mainPageContentProps.style">
         <Image  v-if="!loginStore.isLoading" :src="imageProps.src" :style="imageProps.style"></Image>
-        <Button  v-if="!loginStore.isLoading"
+        <!--/<Button  v-if="!loginStore.isLoading"
             :style="loginButtonProps.style" 
             :placeholder="'Continue With Spotify'"
             :iconMdi="loginButtonProps.iconMdi" 
@@ -9,10 +9,10 @@
             @hoverOn="handleHoverOn" 
             @hoverOff="handleHoverOff"
         >
-        </Button>
+        </Button>-->
         <Error v-if="loginStore.isError && loginStore.error.errorMsg" :errorMsg="loginStore.error.errorMsg"></Error>
         <Spinner v-if="loginStore.isLoading && !loginStore.isError" :style="spinnerProps.style"></Spinner>
-    </PageContent>
+    </ContentLayout>
 </template>
 
 <script lang="ts">
@@ -113,6 +113,7 @@ import { BorderWidth } from '@/models/style/BorderModel';
 import { useRouter } from 'vue-router';
 import Error from '@/components/shared/Error.vue';
 import PageContent from '@/components/common/PageContent.vue';
+import ContentLayout from '@/components/shared/ContentLayout.vue';
 
 const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
 const imageProps = reactive<IImageProps>(defaultImageProps())

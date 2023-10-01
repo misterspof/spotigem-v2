@@ -180,25 +180,25 @@ const defaultItemStyle = (): IItemProps => ({
 }) as IItemProps
 
 const defaultMenuStyle = (selectedPage: PageName): IMenuProps => {
-    console.log(PageName.HOME === selectedPage)
     return {
-    items: [
-        createMenuItem(PageName.HOME, PageUrl.HOME, IconPathMdi.HOME, [EventItem.CLICK], PageName.HOME === selectedPage),
-        createMenuItem(PageName.ARTIST, PageUrl.ARTIST, IconPathMdi.ARTIST, [EventItem.CLICK], PageName.ARTIST === selectedPage),
-        createMenuItem(PageName.TRACK, PageUrl.TRACK,  IconPathMdi.TRACK, [EventItem.CLICK], PageName.TRACK === selectedPage),
-        createMenuItem(PageName.PLAYLIST, PageUrl.PLAYLIST, IconPathMdi.PLAYLIST, [EventItem.CLICK], PageName.PLAYLIST === selectedPage),
-        createMenuItem(PageName.ALBUM, PageUrl.ALBUM, IconPathMdi.ALBUM, [EventItem.CLICK], PageName.ALBUM === selectedPage),
-    ],
-    enableEvents: [EventMenu.SELECTED_ITEM],
-    style: {
-        flex: {
-            direction: Direction.COLUMN,
-            justify: JustifyContent.FLEX_START,
-            align: AlignItems.FLEX_START,
-            gap: new SizeValue(15, Unit.PX)
-        } as IFlexProperty
+        items: [
+            createMenuItem(PageName.HOME, PageUrl.HOME, IconPathMdi.HOME, [EventItem.CLICK], PageName.HOME === selectedPage),
+            createMenuItem(PageName.ARTIST, PageUrl.ARTIST, IconPathMdi.ARTIST, [EventItem.CLICK], PageName.ARTIST === selectedPage),
+            createMenuItem(PageName.TRACK, PageUrl.TRACK,  IconPathMdi.TRACK, [EventItem.CLICK], PageName.TRACK === selectedPage),
+            createMenuItem(PageName.PLAYLIST, PageUrl.PLAYLIST, IconPathMdi.PLAYLIST, [EventItem.CLICK], PageName.PLAYLIST === selectedPage),
+            createMenuItem(PageName.ALBUM, PageUrl.ALBUM, IconPathMdi.ALBUM, [EventItem.CLICK], PageName.ALBUM === selectedPage),
+        ],
+        enableEvents: [EventMenu.SELECTED_ITEM],
+        style: {
+            flex: {
+                direction: Direction.COLUMN,
+                justify: JustifyContent.FLEX_START,
+                align: AlignItems.FLEX_START,
+                gap: new SizeValue(15, Unit.PX)
+            } as IFlexProperty
+        }
     }
-}}
+}
 
 const createMenuItem = (pageName: PageName, url: PageUrl, iconName: IconPathMdi, enableEvents: EventItem[], selected: boolean): IItemProps => ({
     textProperty: { ...{text: pageName}, ...defaultItemStyle().textProperty},

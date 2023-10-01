@@ -2,27 +2,20 @@
         <div class="spinner-animation" :style="cssStyle"></div>
 </template>
 
-<script lang="ts">
-
-const defaultBorder = (): IBorderProperty => ({
-    borderWidth: BorderWidth.THICK,
-    borderColor: Color.GRAY_1,
-    borderTopColor: Color.WHITE,
-    borderStyle: BorderStyle.SOLID,
-    borderRadius: BorderRadius.CIRCLE
-})
-
-</script>
 <script setup lang="ts">
 
+// Vue dependencies
 import { reactive, ref, watch } from 'vue'
+
+// Custom dependencies
+import type { IBorderProperty } from '@/interfaces/style/IBorderProperty'
 import { Color } from '@/models/style/ColorModel'
 import { BorderRadius, BorderStyle, BorderWidth } from '@/models/style/BorderModel'
 import { IconSize } from '@/models/style/IconModel'
 import { SizeValue, Unit } from '@/models/style/SizingModel'
 import { printStyle, type IComponentProperty } from '@/interfaces/style/IComponentProperty'
-import type { IBorderProperty } from '@/interfaces/style/IBorderProperty'
 
+// Props definition
 export interface ISpinnerProps {
     style?: {
         sizing?: SizeValue
@@ -30,6 +23,7 @@ export interface ISpinnerProps {
     }
 }
 
+// Props Default Values definition
 const props = withDefaults(defineProps<ISpinnerProps>(), {
     style: () => ({
         sizing: new SizeValue(IconSize.MD.value, Unit.PX),
@@ -37,13 +31,14 @@ const props = withDefaults(defineProps<ISpinnerProps>(), {
     })
 });
 
+// Reactive Properties definition
+const cssStyle = ref<string>();
 const componentProperty = reactive<IComponentProperty>({
     sizing: {width: props.style.sizing, height: props.style.sizing},
     border: props.style.border
 })
 
-const cssStyle = ref<string>();
-
+// Watchter definition
 watch(
     [() => props.style],
     () => {
@@ -54,6 +49,22 @@ watch(
 )
 
 </script>
+
+<script lang="ts">
+
+/**  
+ * Return the default border style for the spinner component
+*/
+const defaultBorder = (): IBorderProperty => ({
+    borderWidth: BorderWidth.THICK,
+    borderColor: Color.GRAY_1,
+    borderTopColor: Color.WHITE,
+    borderStyle: BorderStyle.SOLID,
+    borderRadius: BorderRadius.CIRCLE
+})
+
+</script>
+
 <style scoped>
 .spinner-animation {
     animation: spin 1s ease-in-out infinite;

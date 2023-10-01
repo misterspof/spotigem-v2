@@ -1,121 +1,37 @@
 <template>
-    <PageContent v-bind="defaultPageLayout()">
-        <Sidebar :selectedPage="PageName.HOME"></Sidebar>
-        <PageContent v-bind="defaultMainPageContentProps()">
-                <Menu v-bind="defaultMenuProps()"></Menu>
-        </PageContent>
-    </PageContent> 
+    <DefaultPageContent :pageName="PageName.HOME">
+        <h1 style="color: white;"> {{ PageName.HOME }}</h1>
+        <Button></Button>
+    </DefaultPageContent> 
 </template>
-
-<script lang="ts">
-
-const defaultStyleSidebar = () => ({
-    style: {
-        flex: {
-            display: Display.FLEX,
-            direction: Direction.ROW,
-            justify: JustifyContent.FLEX_END,
-            align: AlignItems.FLEX_START,
-            gap: new SizeValue(1, Unit.PRC)
-        } as IFlexProperty,
-    }
-})
-
-const defaultPageLayout = (): IMainContentPageProps => ({
-    style: {
-        background: {
-            backgroundColor: Color.BLACK_SOLID
-        },
-        flex: {
-            display: Display.FLEX,
-            direction: Direction.ROW,
-            justify: JustifyContent.FLEX_START,
-            align: AlignItems.FLEX_START,
-            gap: new SizeValue(10, Unit.PX)
-        } as IFlexProperty,
-        sizing: {
-            height: new SizeValue(100, Unit.VH),
-            width: new SizeValue(100, Unit.PRC),
-            paddingLeft: new SizeValue(10, Unit.PX),
-            paddingTop: new SizeValue(10, Unit.PX),
-            paddingBottom: new SizeValue(10, Unit.PX),
-            paddingRight: new SizeValue(10, Unit.PX),
-            margin: new SizeValue(0, Unit.PX),
-        }
-    }
-})
-
-const defaultMainPageContentProps = (): IMainContentPageProps => ({
-    style: {
-        background: {
-            backgroundColor: Color.BLACK
-        },
-        flex: {
-            justify: JustifyContent.FLEX_START,
-            align: AlignItems.CENTER
-        } as IFlexProperty,
-        sizing: {
-            height: new SizeValue(100, Unit.PRC),
-            width: new SizeValue(100, Unit.PRC),
-            padding: new SizeValue(10, Unit.PX),
-            margin: new SizeValue(0, Unit.PX),
-        },
-        scroll: {
-            overflowY: 'scroll'
-        },
-        border: {
-            borderRadius: new SizeValue(10, Unit.PX)
-        }
-    }
-})
-const defaultMenuProps = (): IMenuProps => ({
-    items: [
-        {textProperty: {text: 'Artist', style: {text: {color: Color.WHITE_1}}}, iconProperty: {iconPath: IconPathMdi.ARTIST, color: Color.WHITE}},
-        {textProperty: {text: 'Album', style: {text: {color: Color.WHITE_1}}}, iconProperty: {iconPath: IconPathMdi.ALBUM, color: Color.WHITE}},
-        {textProperty: {text: 'Playlist', style: {text: {color: Color.WHITE_1}}}, iconProperty: {iconPath: IconPathMdi.PLAYLIST, color: Color.WHITE}},
-    ],
-    style: {
-        flex: {
-            direction: Direction.COLUMN,
-            justify: JustifyContent.FLEX_START,
-            align: AlignItems.CENTER
-        } as IFlexProperty
-    }
-})
-
-</script>
-
 
 <script setup lang="ts">
 
+// Vue dependencies
 import { useLoginStore } from '@/stores/LoginStore'
-import { playlistStore as usePlaylistStore } from '@/stores/PlaylistStore'
 import { useGenreStore} from '@/stores/GenreStore'
+import { usePlaylistStore } from '@/stores/PlaylistStore'
 import { onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-import type { IMenuProps } from '@/components/shared/Menu.vue'
-import { IconPathMdi } from '@/models/style/IconModel'
-import Menu from '@/components/shared/Menu.vue'
-import type { IFlexProperty } from '@/interfaces/style/IFlexProperty'
-import { AlignItems, Direction, Gap, JustifyContent } from '@/models/style/FlexModel'
-import Sidebar, { type ISidebar } from '@/components/common/Sidebar.vue'
-import MainPageContent, { type IMainContentPageProps } from '@/components/common/PageContent.vue'
-import { Unit, SizeValue, Margin } from '@/models/style/SizingModel'
-import { Color } from '@/models/style/ColorModel'
-import PageContent from '@/components/common/PageContent.vue'
-import { Display } from '@/models/style/LayoutModel'
+
+// Custom dependencies
 import { PageName } from '@/models/page/PageModel'
 
-const router = useRouter()
+// Components dependencies
+import DefaultPageContent from '@/components/common/DefaultPageContent.vue'
+import Button from '@/components/shared/Button.vue'
+
+// Varidables
 const loginStore = useLoginStore()
 const playlistStore = usePlaylistStore()
 const genreStore = useGenreStore()
 
+// Hooks
 onMounted(() => {
     fetchUserPlaylist()
     fetchGenres()
 })
 
+// Methods
 const fetchGenres = async () => {
     if(loginStore.isAuthorized && !loginStore.isError){
         try{

@@ -6,15 +6,16 @@
 
 <script setup lang="ts">
 
-// import vue libraries
+// Vue dependencies
 import { reactive, ref, watch } from 'vue';
 
-// import types
+// Custom dependencies
 import type { ISizingProperty } from '@/interfaces/style/ISizingProperty';
 import { printStyle, type IComponentProperty } from '@/interfaces/style/IComponentProperty';
 import { BorderRadius } from '@/models/style/BorderModel';
 import { Unit, SizeValue} from '@/models/style/SizingModel';
 
+// Props definition
 export interface IImageProps {
   src: string
   style?: {
@@ -25,6 +26,7 @@ export interface IImageProps {
   }
 }
 
+// Props Default Values definition
 const props = withDefaults(defineProps<IImageProps>(), {
   style: (): Object => ({
     width: 50,
@@ -34,12 +36,13 @@ const props = withDefaults(defineProps<IImageProps>(), {
   })
 })
 
+// Reactive Properties definition
+const cssStyle = ref<string>();
 const componentProperty = reactive<IComponentProperty>({
   sizing: props.style.sizing
 })
 
-const cssStyle = ref<string>();
-
+// Watchter definition
 watch(
   [() => props.style],
   () => {
@@ -53,6 +56,9 @@ watch(
 
 <script lang="ts">
 
+/**
+ * Return the default sizing style property for the image
+ */
 const defaultSizing = (): ISizingProperty => ({
   padding: new SizeValue(0, Unit.PRC),
 })
