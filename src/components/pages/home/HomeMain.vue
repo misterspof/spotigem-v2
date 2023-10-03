@@ -1,7 +1,6 @@
 <template>
     <DefaultPageContent :pageName="PageName.HOME">
         <h1 style="color: white;"> {{ PageName.HOME }}</h1>
-        <LoginButton></LoginButton>
     </DefaultPageContent> 
 </template>
 
