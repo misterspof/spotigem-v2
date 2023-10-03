@@ -2,12 +2,12 @@ import { FlexDisplay, Direction, JustifyContent, AlignItems, Wrap, type Gap } fr
 import { Unit, type SizeValue } from '@/models/style/SizingModel'
 
 export interface IFlexProperty {
-    display: FlexDisplay
-    direction: Direction
-    justify: JustifyContent
-    align: AlignItems
-    wrap: Wrap
-    gap: Gap | SizeValue
+    display?: FlexDisplay
+    direction?: Direction
+    justify?: JustifyContent
+    align?: AlignItems
+    wrap?: Wrap
+    gap?: Gap | SizeValue
 }
 
 export const FlexCssMap = {

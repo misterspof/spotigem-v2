@@ -1,137 +1,51 @@
 <template>
-    <ContentLayout :style="mainPageContentProps.style">
-        <Image  v-if="!loginStore.isLoading" :src="imageProps.src" :style="imageProps.style"></Image>
-        <!--/<Button  v-if="!loginStore.isLoading"
-            :style="loginButtonProps.style" 
-            :placeholder="'Continue With Spotify'"
-            :iconMdi="loginButtonProps.iconMdi" 
-            @click="spotifySSO" 
-            @hoverOn="handleHoverOn" 
-            @hoverOff="handleHoverOff"
-        >
-        </Button>-->
-        <Error v-if="loginStore.isError && loginStore.error.errorMsg" :errorMsg="loginStore.error.errorMsg"></Error>
-        <Spinner v-if="loginStore.isLoading && !loginStore.isError" :style="spinnerProps.style"></Spinner>
+    <ContentLayout>
+        <div>pippo</div>
+        <LoginImage v-if="shouldShowImage"></LoginImage>
+        <LoginButton v-if="shouldShowLoginButton" @clickButton="handleClickButton()"></LoginButton>
+        <Error v-if="shouldShowError && loginStore.error?.errorMsg" :errorMsg="loginStore.error?.errorMsg"></Error>
+        <LoginLoading v-if="shouldShowLoading"></LoginLoading>
     </ContentLayout>
 </template>
 
-<script lang="ts">
-
-// default props
-const defaultSpinnerProps = (): ISpinnerProps => ({
-    style: {
-        border: {
-            borderColor: Color.BLACK,
-            borderTopColor: Color.WHITE,
-            borderWidth: BorderWidth.THICK
-        },
-        sizing: new SizeValue(45, Unit.PX)
-    }
-})
-
-const defaultMaiPageContentProps = (): IMainContentPageProps => ({
-    style: {
-        background: {
-            backgroundColor: Color.WHITE
-        },
-        flex: {
-            justify: JustifyContent.FLEX_START,
-            align: AlignItems.CENTER
-        } as IFlexProperty,
-        sizing: {
-            height: new SizeValue(100, Unit.VH),
-            paddingBottom: new SizeValue(0, Unit.PX)
-        }
-    }
-})
-
-const defaultLoginButtonProps = (): IButtonProps => ({
-    style: {
-        flex: {
-            gap: new SizeValue(15, Unit.PX)
-        }as IFlexProperty,
-        background: {
-            backgroundColor: Color.BLACK
-        },
-        text: {
-            fontSize: new SizeValue(16, Unit.PX),
-            color: Color.WHITE
-        }
-    },
-    iconMdi: {
-        iconPath: IconPathMdi.SPOTIFY,
-        color: Color.GREEN,
-        size: new SizeNoUnit(26)
-    }
-})
-
-const defaultHoverOnButtonProps = (): IButtonProps => ({
-    style: {
-        flex: {
-            gap: new SizeValue(15, Unit.PX)
-        }as IFlexProperty,
-        background: {
-            backgroundColor: Color.GREEN
-        },
-        text: {
-            fontSize: new SizeValue(18, Unit.PX),
-            color: Color.WHITE
-        }
-    },
-    iconMdi: {
-        iconPath: IconPathMdi.SPOTIFY,
-        color: Color.WHITE,
-        size: new SizeNoUnit(28)
-    }
-})
-
-const defaultImageProps = (): IImageProps => ({
-    src: logoUrl,
-    style: {
-        width: 600,
-        sizing: {
-            paddingRight: new SizeValue(90, Unit.PX)
-        }
-    }
-})
-</script>
 <script setup lang="ts">
 
-import {onMounted, reactive} from 'vue'
-import { useLoginStore } from '@/stores/LoginStore';
-import { Color } from '@/models/style/ColorModel'
-import type { IMainContentPageProps } from '@/components/common/PageContent.vue';
-import { AlignItems, JustifyContent } from '@/models/style/FlexModel';
-import type { IFlexProperty } from '@/interfaces/style/IFlexProperty';
-import { SizeNoUnit, SizeValue, Unit } from '@/models/style/SizingModel';
-import Button, { type IButtonProps } from '@/components/shared/Button.vue';
-import logoUrl from '@/assets/logo/logo-full.png'
-import Image, { type IImageProps } from '@/components/shared/Image.vue';
-import Spinner, { type ISpinnerProps } from '@/components/shared/Spinner.vue';
-import { IconPathMdi } from '@/models/style/IconModel';
-import { BorderWidth } from '@/models/style/BorderModel';
+// Vue dependencies
 import { useRouter } from 'vue-router';
+import {computed, onMounted} from 'vue'
+import { useLoginStore } from '@/stores/LoginStore';
+
+// Component dependencies
 import Error from '@/components/shared/Error.vue';
-import PageContent from '@/components/common/PageContent.vue';
 import ContentLayout from '@/components/shared/ContentLayout.vue';
+import LoginButton from '@/components/pages/login/LoginButton.vue';
+import LoginImage from '@/components/pages/login/LoginImage.vue';
 
-const mainPageContentProps = reactive<IMainContentPageProps>(defaultMaiPageContentProps());
-const imageProps = reactive<IImageProps>(defaultImageProps())
-const loginButtonProps = reactive<IButtonProps>(defaultLoginButtonProps())
-const spinnerProps = reactive<ISpinnerProps>(defaultSpinnerProps())
-const hoverOnButtonProps = reactive<IButtonProps>(defaultHoverOnButtonProps())
-const loginStore = useLoginStore()
+// Variable definition
 const router = useRouter()
+const loginStore = useLoginStore()
 
+// Computed Properties definition
+const shouldShowImage = computed(() => !loginStore.isLoading)
+const shouldShowLoginButton = computed(() => !loginStore.isLoading)
+const shouldShowError = computed (() => !loginStore.isLoading && loginStore.isError)
+const shouldShowLoading = computed (() => !loginStore.isLoading)
+
+// Hooks
 onMounted(() => {
     spotifyLogin()
 })
 
+// Methods
+
+/**
+ * Perform spotify login. An exception it will be raised if asny error occours
+ */
 const spotifyLogin = async () => {
     if(loginStore.isAuthorized && !loginStore.isError){
         try{
             loginStore.setIsLoading(true)
-            await fetchUserProfileAfterDelay(2)
+            await fetchUserProfileAfterDelay(2);
             router.push('/home/')
         }catch(error){
             console.log(`some error occurred ${loginStore.error.errorMsg}`)
@@ -148,25 +62,13 @@ const fetchUserProfileAfterDelay = (delay:number) => {
     });
 };
 
-
-const spotifySSO = () => {
+/**
+ * Handle click button event. It will redirect to spotify login page for SSO login
+ */
+const handleClickButton = () => {
     window.location.href = loginStore.getAuthorizationUrl
 }
 
-const handleHoverOn = () => {
-    if (loginButtonProps.style){
-        loginButtonProps.style = { ...defaultHoverOnButtonProps().style, ...hoverOnButtonProps.style }
-    } 
-    if (loginButtonProps.iconMdi) {
-        loginButtonProps.iconMdi = {...defaultHoverOnButtonProps().iconMdi, iconPath: loginButtonProps.iconMdi.iconPath}
-    }
-}
-const handleHoverOff = () => {
-    if (loginButtonProps.style) loginButtonProps.style = {...defaultLoginButtonProps().style }
-    if (loginButtonProps.iconMdi) {
-        loginButtonProps.iconMdi = {iconPath: loginButtonProps.iconMdi.iconPath, ...(defaultLoginButtonProps().iconMdi)}
-    }
-}
 </script>
 
 

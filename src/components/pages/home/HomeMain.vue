@@ -1,7 +1,7 @@
 <template>
     <DefaultPageContent :pageName="PageName.HOME">
         <h1 style="color: white;"> {{ PageName.HOME }}</h1>
-        <Button></Button>
+        <LoginButton></LoginButton>
     </DefaultPageContent> 
 </template>
 
@@ -18,7 +18,7 @@ import { PageName } from '@/models/page/PageModel'
 
 // Components dependencies
 import DefaultPageContent from '@/components/common/DefaultPageContent.vue'
-import Button from '@/components/shared/Button.vue'
+import LoginButton from '../login/LoginButton.vue'
 
 // Varidables
 const loginStore = useLoginStore()

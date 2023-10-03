@@ -64,6 +64,7 @@ export interface IButtonProps {
 const props = withDefaults(defineProps<IButtonProps>(), {
     textProperty: () => defatulText(),
     showText: true,
+    showIcon: true,
     isButtonDisabled: false,
     hoverProperty: () => ({
         textProperty: {
@@ -201,7 +202,6 @@ const handleHoverOnButton = () => {
  * Handle mouse hover off event of the button 
  */
 const handleHoverOffButton = () => {
-
     if (!props.isButtonDisabled) {
         if (componentProperty.background?.backgroundColor) {
             componentProperty.background.backgroundColor = defaultBackground().backgroundColor
@@ -258,7 +258,7 @@ const defatulText = (): ITextProps => ({
     text: 'Click Me',
     style: {
         text: {
-            color: Color.BLACK,
+            color: Color.WHITE,
             fontSize: new SizeValue(20, Unit.PX),
         }
     }
@@ -268,7 +268,7 @@ const defatulText = (): ITextProps => ({
  * Return the default background property for the button
  */
  const defaultBackground = (): IBackgroundProperty => ({
-    backgroundColor: Color.GREEN
+    backgroundColor: Color.BLACK
 })
 
 
