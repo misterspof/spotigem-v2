@@ -17,7 +17,8 @@ import { SizeNoUnit, SizeValue, Unit } from '@/models/style/SizingModel';
 import Button, { type IButtonProps } from '@/components/shared/Button.vue';
 import type { IIconMdiProps } from '@/components/shared/IconMdi.vue';
 import { IconPathMdi } from '@/models/style/IconModel';
-import { FontWeight } from '@/models/style/TextModel';
+import { AlignItems, JustifyContent } from '@/models/style/FlexModel';
+import { TextAlign } from '@/models/style/TextModel';
 
 // Emit Event definition
 const emit = defineEmits<{
@@ -55,7 +56,7 @@ const defaultButtonStyle = (): IButtonProps => ({
             borderRadius: new SizeValue(500, Unit.PX)
         },
         flex: {
-            gap: new SizeValue(15, Unit.PX)
+            gap: new SizeValue(15, Unit.PX),
         },
         background: {
             backgroundColor: Color.BLACK

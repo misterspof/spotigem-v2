@@ -1,10 +1,10 @@
 import type { Color } from '@/models/style/ColorModel'
-import type { SizeNoUnit } from '@/models/style/SizingModel'
+import type { SizeNoUnit, SizeValue } from '@/models/style/SizingModel'
 import type { FontSize, TextAlign, FontFamily, FontWeight, LineHeight, LetterSpacing, TextDecoration, TextTransform } from '@/models/style/TextModel'
 
 export interface ITextProperty {
     color?: Color
-    fontSize?: FontSize | string
+    fontSize?: FontSize | string | SizeValue
     textAlign?: TextAlign
     fontFamily?: FontFamily
     fontWeight?: FontWeight | SizeNoUnit
@@ -12,6 +12,7 @@ export interface ITextProperty {
     letterSpacing?: LetterSpacing
     textDecoration?: TextDecoration
     textTransform?: TextTransform
+    opacity?: SizeNoUnit
 }
 
 export const TextCssMap = {
@@ -24,4 +25,5 @@ export const TextCssMap = {
     letterSpacing: 'letter-spacing',
     textDecoration: 'text-decoration',
     textTransform: 'text-transform',
+    opacity: 'opacity',
 };

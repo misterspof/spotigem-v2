@@ -1,6 +1,6 @@
 import type { BackgroundAttachment, BackgroundClip, BackgroundOrigin, BackgroundPosition, BackgroundRepeat, BackgroundSize } from '@/models/style/BackgroundModel'
 import type { Color } from '@/models/style/ColorModel'
-import { SizeValue } from '@/models/style/SizingModel'
+import { SizeNoUnit, SizeValue } from '@/models/style/SizingModel'
 
 export interface IBackgroundProperty {
     backgroundColor?: Color
@@ -10,7 +10,8 @@ export interface IBackgroundProperty {
     backgroundSize?: BackgroundSize | SizeValue
     backgroundAttachment?: BackgroundAttachment
     backgroundClip?: BackgroundClip
-    backgroundOrigin?: BackgroundOrigin
+    backgroundOrigin?: BackgroundOrigin,
+    opacity?: SizeNoUnit
 }
 
 export const BackgroundCssMap = {
@@ -22,4 +23,5 @@ export const BackgroundCssMap = {
     backgroundAttachment: 'background-attachment',
     backgroundClip: 'background-clip',
     backgroundOrigin: 'background-origin',
+    opacity: 'opacity'
 };

@@ -1,6 +1,7 @@
 import {
     mdiAccountMusic,
     mdiAlbum,
+    mdiAlert,
     mdiAlertCircleOutline,
     mdiCheckCircleOutline,
     mdiClose,
@@ -12,7 +13,10 @@ import {
     mdiMenu,
     mdiMusic,
     mdiPlaylistMusic,
-    mdiSpotify
+    mdiSpotify,
+    mdiEyeOffOutline,
+    mdiEyeOutline,
+    mdiMagnify
 } from "@mdi/js";
 import { SizeValue } from "@/models/style/SizingModel";
 
@@ -37,6 +41,9 @@ export const IconPathMdi = {
     SETTINGS: mdiCogOutline,
     TRACK: mdiMusic,
     SPOTIFY: mdiSpotify,
+    EYE_OPEN:mdiEyeOutline,
+    EYE_CLOSE: mdiEyeOffOutline,
+    SEARCH: mdiMagnify
 } as const
 
 export type IconPathMdi = typeof IconPathMdi[keyof typeof IconPathMdi]

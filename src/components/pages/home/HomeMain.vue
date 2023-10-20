@@ -1,6 +1,41 @@
 <template>
     <DefaultPageContent :pageName="PageName.HOME">
-        <h1 style="color: white;"> {{ PageName.HOME }}</h1>
+        <h1 style="color: white;"> {{ showError }}</h1>
+        <TextInput
+        :type="'text'"
+        :showLeadIcon="true"
+        :showTailIcon="false"
+        :showError="false"
+        :show-place-holder="true"
+        :leadIconProperty="{
+            default: { 
+                path: IconPathMdi.EYE_CLOSE, 
+                color: Color.GRAY_4
+            },
+            click: {
+                path:IconPathMdi.EYE_OPEN,
+                color: Color.WHITE
+            },
+            hover: {
+                color: Color.WHITE,
+            },
+            enableEvents: [EventIcon.CLICK, EventIcon.HOVER_ON, EventIcon.HOVER_OFF]
+        }"
+        :tailIconProperty="{
+            default: { 
+                path: IconPathMdi.EYE_CLOSE, 
+                color: Color.GRAY_4
+            },
+            click: {
+                path:IconPathMdi.EYE_OPEN,
+                color: Color.WHITE
+            },
+            hover: {
+                color: Color.WHITE,
+            },
+            enableEvents: [EventIcon.CLICK, EventIcon.HOVER_ON, EventIcon.HOVER_OFF]
+        }">
+        </TextInput>
     </DefaultPageContent> 
 </template>
 
@@ -10,23 +45,28 @@
 import { useLoginStore } from '@/stores/LoginStore'
 import { useGenreStore} from '@/stores/GenreStore'
 import { usePlaylistStore } from '@/stores/PlaylistStore'
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 
 // Custom dependencies
 import { PageName } from '@/models/page/PageModel'
 
 // Components dependencies
 import DefaultPageContent from '@/components/common/DefaultPageContent.vue'
-import LoginButton from '../login/LoginButton.vue'
+import TextInput from '@/components/shared/TextInput.vue'
+import { IconPathMdi } from '@/models/style/IconModel'
+import { Color } from '@/models/style/ColorModel'
+import { EventIcon } from '@/models/components/EventModel'
 
 // Varidables
 const loginStore = useLoginStore()
 const playlistStore = usePlaylistStore()
 const genreStore = useGenreStore()
+const showError = ref<boolean>(false)
+const counter = ref<number>(0)
 
 // Hooks
 onMounted(() => {
-    fetchUserPlaylist()
+    fetchUserPlaylist(),
     fetchGenres()
 })
 

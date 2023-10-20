@@ -20,3 +20,21 @@ export const EventMenu = {
 }
 
 export type EventMenu = typeof EventMenu[keyof typeof EventMenu];
+
+export const EventInput = {
+  INPUT: 'textInput',
+  BLUR: 'blurInput',
+  FOCUS: 'focusInput',
+} as const;
+
+export type EventInput = typeof EventInput[keyof typeof EventInput];
+
+
+export const EventIcon = {
+  HOVER_ON: 'hoverOnIcon',
+  HOVER_OFF: 'hoverOffIcon',
+  CLICK: 'clickIcon',
+} as const;
+
+export type EventIcon = typeof EventIcon[keyof typeof EventIcon];
+

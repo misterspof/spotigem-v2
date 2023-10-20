@@ -1,5 +1,5 @@
 import { FlexDisplay, Direction, JustifyContent, AlignItems, Wrap, type Gap } from '@/models/style/FlexModel'
-import { Unit, type SizeValue } from '@/models/style/SizingModel'
+import { Unit, type SizeValue, SizeNoUnit } from '@/models/style/SizingModel'
 
 export interface IFlexProperty {
     display?: FlexDisplay

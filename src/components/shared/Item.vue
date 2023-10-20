@@ -1,7 +1,7 @@
 <template>
     <div :style="cssStyle" @click="handleClickItem()" @mouseover="handleHoverOnItem()" @mouseleave="handleHoverOffItem()">
-        <IconMdi v-if="shouldShowIcon" v-bind="getIconItem" ></IconMdi>
-        <Txt v-if="shouldShowText" v-bind="getTextItem"></Txt>
+        <IconMdi v-if="showIcon" v-bind="getIconItem" ></IconMdi>
+        <Txt v-if="showText" v-bind="getTextItem"></Txt>
     </div>
 </template>
 
@@ -96,8 +96,8 @@ const componentProperty = reactive<IComponentProperty>({
 })
 
 // Computed Properties definition
-const shouldShowIcon = computed(() => props.showIcon && !!props.iconProperty);
-const shouldShowText = computed(() => props.showText);
+const showIcon = computed(() => props.showIcon && !!props.iconProperty);
+const showText = computed(() => props.showText);
 const getTextItem = computed(() => {
         if(props.isItemSelected && props.selectedItemProperty?.textProperty){
             return {...props.textProperty, ...props.selectedItemProperty.textProperty}

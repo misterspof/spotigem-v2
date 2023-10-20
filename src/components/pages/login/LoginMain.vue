@@ -1,9 +1,9 @@
 <template>
     <ContentLayout>
-        <LoginImage v-if="shouldShowImage"></LoginImage>
-        <LoginButton v-if="shouldShowLoginButton" @clickButton="handleClickButton()"></LoginButton>
-        <Error v-if="shouldShowError && loginStore.error?.errorMsg" :errorMsg="loginStore.error?.errorMsg"></Error>
-        <LoginLoading v-if="shouldShowLoading"></LoginLoading>
+        <LoginImage v-if="showImage"></LoginImage>
+        <LoginButton v-if="showLoginButton" @clickButton="handleClickButton()"></LoginButton>
+        <Error v-if="showError && loginStore.error?.errorMsg" :errorMsg="loginStore.error?.errorMsg"></Error>
+        <LoginLoading v-if="showLoading"></LoginLoading>
     </ContentLayout>
 </template>
 
@@ -26,10 +26,10 @@ const router = useRouter()
 const loginStore = useLoginStore()
 
 // Computed Properties definition
-const shouldShowImage = computed(() => !loginStore.isLoading)
-const shouldShowLoginButton = computed(() => !loginStore.isLoading)
-const shouldShowError = computed (() => !loginStore.isLoading && loginStore.isError)
-const shouldShowLoading = computed (() => loginStore.isLoading)
+const showImage = computed(() => !loginStore.isLoading)
+const showLoginButton = computed(() => !loginStore.isLoading)
+const showError = computed (() => !loginStore.isLoading && loginStore.isError)
+const showLoading = computed (() => loginStore.isLoading)
 
 // Hooks
 onMounted(() => {

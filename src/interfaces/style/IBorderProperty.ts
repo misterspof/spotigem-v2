@@ -8,12 +8,17 @@ export interface IBorderProperty {
   borderRadius?: BorderRadius | SizeValue
   borderColor?: Color
   borderTopColor?: Color
+  borderBottomColor?: Color
+  borderLeftColor?: Color
+
 }
 
 export const BorderCssMap = {
   borderStyle: 'border-style',
   borderWidth: 'border-width',
   borderRadius: 'border-radius',
-  borderColor: 'color',
-  borderTopColor: 'border-top-color'
+  borderColor: 'border-color',
+  borderTopColor: 'border-top-color',
+  borderBottomColor: 'border-bottom-color',
+  borderLeftColor: 'border-left-color',
 }
