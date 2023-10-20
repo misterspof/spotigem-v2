@@ -2,7 +2,8 @@
     <DefaultPageContent :pageName="PageName.HOME">
         <h1 style="color: white;"> {{ showError }}</h1>
         <TextInput
-        :type="'text'"
+        @click-lead-icon="handleClickLeadIcon()"
+        :type="inputType"
         :showLeadIcon="true"
         :showTailIcon="false"
         :showError="false"
@@ -56,6 +57,7 @@ import TextInput from '@/components/shared/TextInput.vue'
 import { IconPathMdi } from '@/models/style/IconModel'
 import { Color } from '@/models/style/ColorModel'
 import { EventIcon } from '@/models/components/EventModel'
+import { InputType } from '@/models/components/TextInputModel'
 
 // Varidables
 const loginStore = useLoginStore()
@@ -63,6 +65,7 @@ const playlistStore = usePlaylistStore()
 const genreStore = useGenreStore()
 const showError = ref<boolean>(false)
 const counter = ref<number>(0)
+const inputType = ref<InputType>(InputType.PASSWORD)
 
 // Hooks
 onMounted(() => {
@@ -89,6 +92,10 @@ const fetchUserPlaylist = async () => {
             console.log(`${playlistStore.error.errorMsg}`)
         }
     }
+}
+
+const handleClickLeadIcon = () => {
+    inputType.value = inputType.value == InputType.TEXT ? InputType.PASSWORD : InputType.TEXT
 }
 
 </script>

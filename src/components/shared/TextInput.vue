@@ -277,7 +277,7 @@ const handleClickLeadIcon = () => {
                 { ...props.leadIconProperty.default, ...props.leadIconProperty.click }
         }
         isLeadIconClick.value = !isLeadIconClick.value
-        emit(EventIcon.CLICK, undefined)
+        emit(EventIcon.CLICK_LEAD_ICON, undefined)
     }
 }
 
@@ -294,7 +294,7 @@ const handleHoverOnLeadIcon = () => {
                 leadIcon.value = { ...props.leadIconProperty.default, ...props.leadIconProperty.hover }
             }
         }
-        emit(EventIcon.HOVER_ON, undefined)
+        emit(EventIcon.HOVER_ON_LEAD_ICON, undefined)
     }
 }
 
@@ -309,7 +309,7 @@ const handleHoverOffLeadIcon = () => {
         else {
             leadIcon.value = { ...props.leadIconProperty.default }
         }
-        emit(EventIcon.HOVER_OFF, undefined)
+        emit(EventIcon.HOVER_OFF_LEAD_ICON, undefined)
     }
 }
 
@@ -324,7 +324,7 @@ const handleClickTailIcon = () => {
                 { ...props.tailIconProperty.default, ...props.tailIconProperty.click }
         }
         isTailIconClick.value = !isTailIconClick.value
-        emit(EventIcon.CLICK, undefined)
+        emit(EventIcon.CLICK_TAIL_ICON, undefined)
     }
 }
 
@@ -341,7 +341,7 @@ const handleHoverOnTailIcon = () => {
                 tailIcon.value = { ...props.tailIconProperty.default, ...props.tailIconProperty.hover }
             }
         }
-        emit(EventIcon.HOVER_ON, undefined)
+        emit(EventIcon.HOVER_ON_TAIL_ICON, undefined)
     }
 }
 
@@ -356,7 +356,7 @@ const handleHoverOffTailIcon = () => {
         else {
             tailIcon.value = { ...props.tailIconProperty.default }
         }
-        emit(EventIcon.HOVER_OFF, undefined)
+        emit(EventIcon.HOVER_OFF_TAIL_ICON, undefined)
     }
 }
 
