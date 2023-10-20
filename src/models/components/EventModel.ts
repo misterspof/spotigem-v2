@@ -32,8 +32,15 @@ export type EventInput = typeof EventInput[keyof typeof EventInput];
 
 export const EventIcon = {
   HOVER_ON: 'hoverOnIcon',
+  HOVER_ON_LEAD_ICON: 'hoverOnLeadIcon',
+  HOVER_ON_TAIL_ICON: 'hoverOnTailIcon',
   HOVER_OFF: 'hoverOffIcon',
+  HOVER_OFF_LEAD_ICON: 'hoverOffLeadIcon',
+  HOVER_OFF_TAIL_ICON: 'hoverOffLeadIcon',
   CLICK: 'clickIcon',
+  CLICK_LEAD_ICON: 'clickLeadIcon',
+  CLICK_TAIL_ICON: 'clickTailIcon'
+
 } as const;
 
 export type EventIcon = typeof EventIcon[keyof typeof EventIcon];
