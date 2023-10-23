@@ -1,42 +1,28 @@
 <template>
     <DefaultPageContent :pageName="PageName.HOME">
-        <h1 style="color: white;"> {{ showError }}</h1>
-        <TextInput
-        @click-lead-icon="handleClickLeadIcon()"
-        :type="inputType"
-        :showLeadIcon="true"
-        :showTailIcon="false"
-        :showError="false"
-        :show-place-holder="true"
-        :leadIconProperty="{
-            default: { 
-                path: IconPathMdi.EYE_CLOSE, 
-                color: Color.GRAY_4
-            },
-            click: {
-                path:IconPathMdi.EYE_OPEN,
+        <TextInput></TextInput>
+        <TextInput :showError="true"></TextInput>
+        <TextInput :leadIconProperty="{
+            default:{
+                path: IconPathMdi.SEARCH,
                 color: Color.WHITE
-            },
-            hover: {
-                color: Color.WHITE,
-            },
-            enableEvents: [EventIcon.CLICK, EventIcon.HOVER_ON, EventIcon.HOVER_OFF]
+            }
         }"
-        :tailIconProperty="{
-            default: { 
-                path: IconPathMdi.EYE_CLOSE, 
-                color: Color.GRAY_4
+        :inputProperty="{
+            sizing: {
+                width: new SizeValue(100, Unit.PRC)
             },
-            click: {
-                path:IconPathMdi.EYE_OPEN,
-                color: Color.WHITE
-            },
-            hover: {
-                color: Color.WHITE,
-            },
-            enableEvents: [EventIcon.CLICK, EventIcon.HOVER_ON, EventIcon.HOVER_OFF]
-        }">
-        </TextInput>
+            border: {
+                borderRadius: new SizeValue(25, Unit.PX)
+            }
+        }"
+        ></TextInput>
+
+        <RangeInput></RangeInput>
+        <RangeInput></RangeInput>
+        <RangeInput></RangeInput>
+        <RangeInput></RangeInput>
+
     </DefaultPageContent> 
 </template>
 
@@ -53,18 +39,18 @@ import { PageName } from '@/models/page/PageModel'
 
 // Components dependencies
 import DefaultPageContent from '@/components/common/DefaultPageContent.vue'
+import { InputType } from '@/models/components/TextInputModel'
+import RangeInput from '@/components/shared/RangeInput.vue'
+import SearchBar from '@/components/common/SearchBar.vue'
 import TextInput from '@/components/shared/TextInput.vue'
 import { IconPathMdi } from '@/models/style/IconModel'
 import { Color } from '@/models/style/ColorModel'
-import { EventIcon } from '@/models/components/EventModel'
-import { InputType } from '@/models/components/TextInputModel'
+import { SizeValue, Unit } from '@/models/style/SizingModel'
 
 // Varidables
 const loginStore = useLoginStore()
 const playlistStore = usePlaylistStore()
 const genreStore = useGenreStore()
-const showError = ref<boolean>(false)
-const counter = ref<number>(0)
 const inputType = ref<InputType>(InputType.PASSWORD)
 
 // Hooks
@@ -93,9 +79,4 @@ const fetchUserPlaylist = async () => {
         }
     }
 }
-
-const handleClickLeadIcon = () => {
-    inputType.value = inputType.value == InputType.TEXT ? InputType.PASSWORD : InputType.TEXT
-}
-
 </script>
