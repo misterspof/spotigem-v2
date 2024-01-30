@@ -17,7 +17,7 @@ import { TextAlign } from '@/models/style/TextModel';
 
 // Props definition
 export interface ITextProps {
-    text: string
+    text?: string
     style?: {
         text?: ITextProperty,
         sizing?: ISizingProperty,

@@ -1,6 +1,7 @@
 <template>
     <DefaultPageContent :pageName="PageName.HOME">
         <h1 style="color: white;">Home Page</h1>
+        <div style="width: 200px; color: white"> {{ genreStore }} </div>
     </DefaultPageContent> 
 </template>
 
@@ -10,26 +11,18 @@
 import { useLoginStore } from '@/stores/LoginStore'
 import { useGenreStore} from '@/stores/GenreStore'
 import { usePlaylistStore } from '@/stores/PlaylistStore'
-import { onMounted, ref } from 'vue'
+import { onMounted } from 'vue'
 
 // Custom dependencies
 import { PageName } from '@/models/page/PageModel'
 
 // Components dependencies
 import DefaultPageContent from '@/components/common/DefaultPageContent.vue'
-import { InputType } from '@/models/components/TextInputModel'
-import RangeInput from '@/components/shared/RangeInput.vue'
-import SearchBar from '@/components/common/SearchBar.vue'
-import TextInput from '@/components/shared/TextInput.vue'
-import { IconPathMdi } from '@/models/style/IconModel'
-import { Color } from '@/models/style/ColorModel'
-import { SizeValue, Unit } from '@/models/style/SizingModel'
 
-// Varidables
+// Variables
 const loginStore = useLoginStore()
 const playlistStore = usePlaylistStore()
 const genreStore = useGenreStore()
-const inputType = ref<InputType>(InputType.PASSWORD)
 
 // Hooks
 onMounted(() => {
