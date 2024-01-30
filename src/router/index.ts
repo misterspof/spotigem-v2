@@ -46,6 +46,12 @@ const router = createRouter({
       component: () => import('@/views/LoginCallback.vue')
     },
     {
+      path: '/test',
+      alias: ['/test'],
+      name: 'Test',
+      component: () => import('@/views/Test.vue')
+    },
+    {
       path: '/:catchAll(.*)',
       name: 'PageNotFound',
       component: () => import('@/views/PageNotFound.vue')

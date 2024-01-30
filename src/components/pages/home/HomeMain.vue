@@ -1,28 +1,6 @@
 <template>
     <DefaultPageContent :pageName="PageName.HOME">
-        <TextInput></TextInput>
-        <TextInput :showError="true"></TextInput>
-        <TextInput :leadIconProperty="{
-            default:{
-                path: IconPathMdi.SEARCH,
-                color: Color.WHITE
-            }
-        }"
-        :inputProperty="{
-            sizing: {
-                width: new SizeValue(100, Unit.PRC)
-            },
-            border: {
-                borderRadius: new SizeValue(25, Unit.PX)
-            }
-        }"
-        ></TextInput>
-
-        <RangeInput></RangeInput>
-        <RangeInput></RangeInput>
-        <RangeInput></RangeInput>
-        <RangeInput></RangeInput>
-
+        <h1 style="color: white;">Home Page</h1>
     </DefaultPageContent> 
 </template>
 
