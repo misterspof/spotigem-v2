@@ -29,7 +29,6 @@ export const EventInput = {
 
 export type EventInput = typeof EventInput[keyof typeof EventInput];
 
-
 export const EventIcon = {
   HOVER_ON: 'hoverOnIcon',
   HOVER_ON_LEAD_ICON: 'hoverOnLeadIcon',
@@ -45,3 +44,14 @@ export const EventIcon = {
 
 export type EventIcon = typeof EventIcon[keyof typeof EventIcon];
 
+// Enum for all the authentication events
+export const EventAuth = {
+  LOGIN: 'login',
+  LOGIN_SSO_FACEBOOK: 'loginSsoFacebook',
+  LOGIN_SSO_GOOGLE: 'loginSsoGoogle',
+  LOGIN_SSO_DISCORD: 'loginSsoDiscord',
+  LOGOUT: 'logout',
+  REGISTER: 'register'
+} as const;
+
+export type EventAuth = typeof EventAuth[keyof typeof EventAuth];

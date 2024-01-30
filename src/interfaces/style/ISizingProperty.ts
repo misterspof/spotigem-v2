@@ -10,6 +10,10 @@ export interface ISizingProperty {
     paddingRight?: Padding | SizeValue
     width?: Width | SizeValue
     height?: Height | SizeValue
+    maxWidth?: SizeValue
+    minWidth?: SizeValue
+    minHeight?: SizeValue
+    maxHeight?: SizeValue
 }
 
 export const SizingCssMap = {
@@ -21,4 +25,8 @@ export const SizingCssMap = {
     paddingRight: 'padding-right',
     width: 'width',
     height: 'height',
+    maxWidth: 'max-width',
+    minWidth: 'min-width',
+    maxHeight: 'max-height',
+    minHeight: 'min-height'
 }

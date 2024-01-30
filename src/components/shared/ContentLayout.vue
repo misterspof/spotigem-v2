@@ -20,6 +20,7 @@ import { printStyle } from '@/interfaces/style/IComponentProperty';
 import { Color } from '@/models/style/ColorModel';
 import { AlignItems, Direction, FlexDisplay, JustifyContent, Wrap } from '@/models/style/FlexModel';
 import { SizeValue, Unit } from '@/models/style/SizingModel';
+import { Overflow } from '@/models/style/ScrollModel';
 
 // Props definition
 export interface IContentLayoutProps {
@@ -60,7 +61,7 @@ watch(
     componentProperty.background = { ...defaultBackground(), ...props.style.background }
     componentProperty.sizing = { ...defaultSizing(), ...props.style.sizing }
     componentProperty.border = { ...defaultBorder(), ...props.style.border }
-    componentProperty.scroll = { ...defaultScroll(), ...props.style.scroll }
+    componentProperty.scroll = { ...props.style.scroll }
 
     cssStyle.value = printStyle.call(componentProperty)
   },
@@ -107,11 +108,6 @@ const defaultBorder = (): IBorderProperty => ({
   borderRadius: new SizeValue(0, Unit.PX)
 })
 
-/**
- * Return the default scroll style property for the content layout
- */
-const defaultScroll = (): IScrollProperty => ({
-  overflowX: 'hidden'
-})
+
 
 </script>

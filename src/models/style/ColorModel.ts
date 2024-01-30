@@ -3,6 +3,8 @@ export const Color = {
     INHERIT: 'inherit',
     GREEN: '#1DB954',
     GREEN_1: '#1ED760',
+    GREEN_3: '#359870',
+    GREEN_4: '#47CBA0',
     WHITE: '#FFFFFF',
     WHITE_1: '#F8F8F8',
     WHITE_2: '#F2F1F1',
@@ -19,7 +21,10 @@ export const Color = {
     GRAY_2: '#B3B3B3',
     GRAY_3: '#A7A7A7',
     GRAY_4: '#727272',
-    RED_ERROR: '#f15e6c'
+    GRAY_5: '#262626',
+    GRAY_6: '#444444',
+    RED_ERROR: '#f15e6c',
+    RED_ERROR_2: '#e91429'
 } as const;
 
 export type Color = typeof Color[keyof typeof Color];

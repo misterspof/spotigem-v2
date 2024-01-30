@@ -183,11 +183,13 @@ const defaultMenuStyle = (selectedPage: PageName): IMenuProps => {
     return {
         items: [
             createMenuItem(PageName.HOME, PageUrl.HOME, IconPathMdi.HOME, [EventItem.CLICK], PageName.HOME === selectedPage),
-            createMenuItem(PageName.ARTIST, PageUrl.ARTIST, IconPathMdi.ARTIST, [EventItem.CLICK], PageName.ARTIST === selectedPage),
-            createMenuItem(PageName.TRACK, PageUrl.TRACK,  IconPathMdi.TRACK, [EventItem.CLICK], PageName.TRACK === selectedPage),
             createMenuItem(PageName.PLAYLIST, PageUrl.PLAYLIST, IconPathMdi.PLAYLIST, [EventItem.CLICK], PageName.PLAYLIST === selectedPage),
             createMenuItem(PageName.ALBUM, PageUrl.ALBUM, IconPathMdi.ALBUM, [EventItem.CLICK], PageName.ALBUM === selectedPage),
-        ],
+            createMenuItem(PageName.ARTIST, PageUrl.ARTIST, IconPathMdi.ARTIST, [EventItem.CLICK], PageName.ARTIST === selectedPage),
+            createMenuItem(PageName.TRACK, PageUrl.TRACK, IconPathMdi.TRACK, [EventItem.CLICK], PageName.TRACK === selectedPage),
+            createMenuItem(PageName.TEST, PageUrl.TEST, IconPathMdi.TEST, [EventItem.CLICK], PageName.TEST === selectedPage),
+        ],            
+
         enableEvents: [EventMenu.SELECTED_ITEM],
         style: {
             flex: {

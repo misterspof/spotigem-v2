@@ -10,7 +10,7 @@
             </IconMdi>
 
             <input @focus="handleFocusInput" @blur="handleBlurInput" @input="handleTextInput" :type="props.type"
-                v-model="textInput" :placeholder="getPlacehodlerText"
+                v-model="textInput" :placeholder="getPlacehodlerText" :form="props.formId" autocomplete="given-name"
                 :style="cssStyleInput">
 
             <!-- Tail icon (icon on the right of the input) -->
@@ -27,6 +27,7 @@
 
 // Vue dependencies
 import { computed, reactive, ref, watch } from 'vue'
+import {v4 as uuidv4} from 'uuid'
 
 // Custom dependencies
 import type { IFlexProperty } from '@/interfaces/style/IFlexProperty'
@@ -38,6 +39,7 @@ import type { IBorderProperty } from '@/interfaces/style/IBorderProperty'
 import type { ITextProperty } from '@/interfaces/style/ITextProperty'
 import type { IPositionProperty } from '@/interfaces/style/IPositionProperty'
 import type { ILinkProperty } from '@/interfaces/style/ILinkProperty'
+import { Autocomplete } from '@/models/style/InputModel'
 import { IconPathMdi } from '@/models/style/IconModel'
 import { printStyle, type IComponentProperty } from '@/interfaces/style/IComponentProperty'
 import { InputType } from '@/models/components/TextInputModel'
@@ -58,6 +60,8 @@ import { Cursor } from '@/models/style/CursorModel'
 // Props definition
 export interface ITextInputProps {
     type?: InputType,
+    formId?: string,
+    autocomplete?: Autocomplete, 
     showLabel?: boolean,
     showError?: boolean,
     showLeadIcon?: boolean,
@@ -97,6 +101,8 @@ export interface ITextInputProps {
 // Props Default Values definition
 const props = withDefaults(defineProps<ITextInputProps>(), {
     type: InputType.TEXT,
+    formId: uuidv4(),
+    autocomplete: Autocomplete.ON,
     showLabel: true,
     showError: false,
     showLeadIcon: true,
@@ -270,7 +276,7 @@ const handleBlurInput = () => {
  * Handle click event on lead icon
  */
 const handleClickLeadIcon = () => {
-    if (props.leadIconProperty.enableEvents?.includes(EventIcon.CLICK)) {
+    if (props.leadIconProperty.enableEvents?.includes(EventIcon.CLICK_LEAD_ICON)) {
         if (props.leadIconProperty.default && props.leadIconProperty.click) {
             leadIcon.value = isLeadIconClick.value ?
                 { ...props.leadIconProperty.default } :
@@ -285,13 +291,10 @@ const handleClickLeadIcon = () => {
  * Handle hover on lead icon
  */
 const handleHoverOnLeadIcon = () => {
-    if (props.leadIconProperty.enableEvents?.includes(EventIcon.HOVER_ON)) {
+    if (props.leadIconProperty.enableEvents?.includes(EventIcon.HOVER_ON_LEAD_ICON)) {
         if (props.leadIconProperty.default && props.leadIconProperty.hover) {
-            if (isLeadIconClick.value) {
+            if (!isLeadIconClick.value) {
                 leadIcon.value = { ...leadIcon.value, ...props.leadIconProperty.hover }
-            }
-            else {
-                leadIcon.value = { ...props.leadIconProperty.default, ...props.leadIconProperty.hover }
             }
         }
         emit(EventIcon.HOVER_ON_LEAD_ICON, undefined)
@@ -302,7 +305,7 @@ const handleHoverOnLeadIcon = () => {
  * Hadle hover off on lead icon
  */
 const handleHoverOffLeadIcon = () => {
-    if (props.leadIconProperty.enableEvents?.includes(EventIcon.HOVER_OFF)) {
+    if (props.leadIconProperty.enableEvents?.includes(EventIcon.HOVER_OFF_LEAD_ICON)) {
         if (isLeadIconClick.value) {
             leadIcon.value = { ...props.leadIconProperty.default, ...props.leadIconProperty.click }
         }
@@ -317,7 +320,7 @@ const handleHoverOffLeadIcon = () => {
  * Handle click event on tail icon
  */
 const handleClickTailIcon = () => {
-    if (props.tailIconProperty.enableEvents?.includes(EventIcon.CLICK)) {
+    if (props.tailIconProperty.enableEvents?.includes(EventIcon.CLICK_TAIL_ICON)) {
         if (props.tailIconProperty.default && props.tailIconProperty.click) {
             tailIcon.value = isTailIconClick.value ?
                 { ...props.tailIconProperty.default } :
@@ -332,13 +335,10 @@ const handleClickTailIcon = () => {
  * Handle hover on tail icon
  */
 const handleHoverOnTailIcon = () => {
-    if (props.tailIconProperty.enableEvents?.includes(EventIcon.HOVER_ON)) {
+    if (props.tailIconProperty.enableEvents?.includes(EventIcon.HOVER_ON_TAIL_ICON)) {
         if (props.tailIconProperty.default && props.tailIconProperty.hover) {
-            if (isTailIconClick.value) {
+            if (!isTailIconClick.value) {
                 tailIcon.value = { ...tailIcon.value, ...props.tailIconProperty.hover }
-            }
-            else {
-                tailIcon.value = { ...props.tailIconProperty.default, ...props.tailIconProperty.hover }
             }
         }
         emit(EventIcon.HOVER_ON_TAIL_ICON, undefined)
@@ -349,7 +349,7 @@ const handleHoverOnTailIcon = () => {
  * Hadle hover off on tail icon
  */
 const handleHoverOffTailIcon = () => {
-    if (props.tailIconProperty.enableEvents?.includes(EventIcon.HOVER_OFF)) {
+    if (props.tailIconProperty.enableEvents?.includes(EventIcon.HOVER_OFF_TAIL_ICON)) {
         if (isTailIconClick.value) {
             tailIcon.value = { ...props.tailIconProperty.default, ...props.tailIconProperty.click }
         }

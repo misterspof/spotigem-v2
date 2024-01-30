@@ -26,6 +26,7 @@ import Txt from '@/components/shared/Txt.vue';
 import IconMdi from '@/components/shared/IconMdi.vue';
 import type { ISizingProperty } from '@/interfaces/style/ISizingProperty';
 import { FontWeight } from '@/models/style/TextModel';
+import type { IBackgroundProperty } from '@/interfaces/style/IBackgroundProperty';
 
 
 // Props definition
@@ -35,7 +36,8 @@ export interface IErrorProps {
     iconProperty?: IIconMdiProps,
     style?: {
         flex?: IFlexProperty,
-        sizing?: ISizingProperty, 
+        sizing?: ISizingProperty,
+        background?: IBackgroundProperty
     }
 }
 
@@ -60,6 +62,7 @@ watch(
     () =>{
         componentProperty.flex = {...defaultFlex(), ...props.style.flex}
         componentProperty.sizing = {...defaultSizing(), ...props.style.sizing}
+        componentProperty.background = {...defaultBackground(), ...props.style.background}
         cssStyle.value = printStyle.call(componentProperty)
     },
     { immediate: true, deep: true }
@@ -108,5 +111,11 @@ const defaultText = (): ITextProperty => ({
     color: Color.RED_ERROR
 })
 
+/**
+ * Return the default background property for the error
+ */
+const defaultBackground = (): IBackgroundProperty => ({
+    backgroundColor: Color.TRANSPARENT
+})
 
 </script>

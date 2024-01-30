@@ -16,7 +16,11 @@ import {
     mdiSpotify,
     mdiEyeOffOutline,
     mdiEyeOutline,
-    mdiMagnify
+    mdiMagnify,
+    mdiViewDashboard,
+    mdiShopping,
+    mdiAccount,
+    mdiTestTube
 } from "@mdi/js";
 import { SizeValue } from "@/models/style/SizingModel";
 
@@ -43,7 +47,11 @@ export const IconPathMdi = {
     SPOTIFY: mdiSpotify,
     EYE_OPEN:mdiEyeOutline,
     EYE_CLOSE: mdiEyeOffOutline,
-    SEARCH: mdiMagnify
+    SEARCH: mdiMagnify,
+    DASHBOARD: mdiViewDashboard,
+    MARKET: mdiShopping,
+    PROFILE: mdiAccount,
+    TEST: mdiTestTube
 } as const
 
 export type IconPathMdi = typeof IconPathMdi[keyof typeof IconPathMdi]

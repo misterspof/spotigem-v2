@@ -1,7 +1,5 @@
 export const ErrorType = {
     ERROR_LOGIN: 'ERROR_LOGIN',
-    ERROR_USER_PLAYLIST: 'ERROR_FETCH_USER_PLAYLIST',
-    ERROR_FETCH_GENRES_SEED: 'ERROR_FETCH_GENRES_SEEDS'
 } as const
 
 export type ErrorType = typeof ErrorType[keyof typeof ErrorType]
@@ -16,3 +14,12 @@ export const ErrorStatusCode = {
 } as const
 
 export type ErrorStatusCode = typeof ErrorStatusCode[keyof typeof ErrorStatusCode]
+
+export const ErrorMsg = {
+    INCORRECT_USERNAME_PASSWORD: 'Incorrect username or password',
+    INTERNAL_SERVER_ERROR: 'Oops! Something went wrong, please try again later',
+    EMPTY_USERNAME: 'Please enter your Space Seller username or email address',
+    EMPTY_PASSWORD: 'Please enter your password',
+} as const
+
+export type ErrorMsg = typeof ErrorMsg[keyof typeof ErrorMsg]

@@ -3,13 +3,14 @@ import { type IFlexProperty, FlexCssMap } from '@/interfaces/style/IFlexProperty
 import { type ISizingProperty, SizingCssMap } from '@/interfaces/style/ISizingProperty'
 import { type IBorderProperty, BorderCssMap } from '@/interfaces/style/IBorderProperty'
 import { type ITextProperty, TextCssMap } from '@/interfaces/style/ITextProperty'
-import { type IScrollProperty, ScrollCssMap } from './IScrollProperty'
-import { type IBackgroundProperty, BackgroundCssMap } from './IBackgroundProperty'
-import { type ILinkProperty, LinkCssMap } from './ILinkProperty'
-import { type IPositionProperty, PositionCssMap } from './IPositionProperty'
+import { type IScrollProperty, ScrollCssMap } from '@/interfaces/style/IScrollProperty'
+import { type IBackgroundProperty, BackgroundCssMap } from '@/interfaces/style/IBackgroundProperty'
+import { type ILinkProperty, LinkCssMap } from '@/interfaces/style/ILinkProperty'
+import { type IPositionProperty, PositionCssMap } from '@/interfaces/style/IPositionProperty'
 
 // import utility
 import { generateCSS } from '@/utils/CssUtility'
+import { PointerCssMap, type IPointerProperty } from './IPointerProperty'
 
 export interface IComponentProperty {
   flex?: IFlexProperty
@@ -20,6 +21,7 @@ export interface IComponentProperty {
   background?: IBackgroundProperty
   link?: ILinkProperty
   position?: IPositionProperty
+  pointer?: IPointerProperty
 }
 
 export const printStyle = function (this: IComponentProperty): string {
@@ -63,6 +65,11 @@ export const printStyle = function (this: IComponentProperty): string {
   // Generate CSS for position property
   if (this.position) {
     css += generateCSS(this.position, PositionCssMap);
+  }
+
+  // Generate CSS for pointer property
+  if(this.pointer){
+    css += generateCSS(this.pointer, PointerCssMap)
   }
   
   return css;
