@@ -1,13 +1,13 @@
 <template>
         <TextInput
         :type="inputType"
-        :showLeadIcon="true"
+        :showLeadIcon="false"
         :showTailIcon="false"
         :showError="false"
         :show-place-holder="true"
         :leadIconProperty="{
             default: { 
-                path: IconPathMdi.EYE_CLOSE, 
+                path: IconPathMdi.EYE_OPEN, 
                 color: Color.GRAY_4
             },
             click: {
